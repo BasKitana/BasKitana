@@ -1,62 +1,104 @@
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import date, timedelta
 from html import escape
 from pathlib import Path
-import urllib.error, base64, json, os, random, urllib.request, re
+import json, os, random, re, subprocess, tempfile, urllib.request
+import yaml
 
 owner = "BasKitana"
 base = f"https://github.com/{owner}"
-today = datetime.now(timezone.utc).date()
-start = today - timedelta(days=27)
-headers = {}
-if os.getenv("GH_TOKEN"):
-    headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
 
-def api(path):
-    req = urllib.request.Request("https://api.github.com/" + path, headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+def public(url):
+    with urllib.request.urlopen(url, timeout=35) as response:
+        return response.read().decode()
 
-def pages(path):
-    for i in range(1, 101):
-        rows = api(f"{path}&per_page=100&page={i}")
-        yield from rows
-        if len(rows) < 100:
-            return
+def repositories(folder):
+    if os.getenv("LOCAL_HISTORY"):
+        yield from sorted(Path(os.environ["LOCAL_HISTORY"]).glob("*.git"))
+        return
+    for page in range(1, 101):
+        request = urllib.request.Request(
+            f"https://api.github.com/users/{owner}/repos?type=owner&per_page=100&page={page}",
+            headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            batch = json.load(response)
+        for r in batch:
+            if r["fork"] or r["disabled"] or r["private"] or not r["size"] or r["name"].lower()==owner.lower():
+                continue
+            target = Path(folder) / (r["name"] + ".git")
+            subprocess.run(["git","clone","-q","--bare",f'{base}/{r["name"]}.git',str(target)],check=True)
+            yield target
+        if len(batch)<100:
+            break
 
-repos = [r for r in pages(f"users/{owner}/repos?type=owner")
-         if not any(r[k] for k in ("private", "fork", "archived", "disabled"))
-         and r["name"].lower() != owner.lower() and r["size"]]
-assert repos
+catalog = yaml.safe_load(public("https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml"))
+extensions = {}
+filenames = {}
+for name, meta in catalog.items():
+    if meta["type"] in ("programming","markup"):
+        for ext in meta.get("extensions", []):
+            extensions.setdefault(ext, name)
+        for filename in meta.get("filenames", []):
+            filenames.setdefault(filename, name)
+extensions.update({".md":None,".html":"HTML",".htm":"HTML",".txt":None,".json":None,".svg":None,".ts":"TypeScript",".tsx":"TypeScript",".jsx":"JavaScript",".js":"JavaScript",".h":"C",".ps1":"PowerShell",".sh":"Shell",".css":"CSS",".py":"Python",".lua":"Lua",".cpp":"C++"})
+skip = re.compile(r"(^|/)(vendor|third[_-]?party|deps|node_modules|dist|build|target|generated|venv|\.venv|\.next|coverage|__pycache__)/|\.min\.|\.generated\.|\.g\.cs$|\.pb\.|\.bundle\.",re.I)
 languages = Counter()
-days = [Counter() for _ in range(28)]
-active = Counter()
-tools = set()
-for repo in repos:
-    name = repo["name"]
-    path = f"repos/{owner}/{name}"
-    languages.update(api(path + "/languages"))
-    if repo["has_pages"]:
-        tools.add("GitHub Pages")
-    try:
-        doc = base64.b64decode(api(path + "/readme")["content"]).decode(errors="replace")
-    except urllib.error.HTTPError as e:
-        if e.code != 404:
-            raise
-    else:
-        for tool in ("Codex", "Claude", "WezTerm", "Herdr", "Ollama", "OpenCV", "MediaPipe", "PyAutoGUI", "MSVC", "Next.js", "Pandas", "Pydantic", "PyTorch", "Docker", "React", "FastAPI", "GitHub Actions"):
-            if re.search(r"(?<!\w)" + re.escape(tool) + r"(?!\w)", doc, re.I):
-                tools.add(tool)
-    if repo["pushed_at"][:10] < str(start):
-        continue
-    for c in pages(f"{path}/commits?author={owner}&since={start}T00:00:00Z"):
-        if len(c["parents"]) > 1:
+tools = Counter()
+seen = set()
+aliases = {"cv2":"OpenCV","mediapipe":"MediaPipe","pyautogui":"PyAutoGUI","numpy":"NumPy","flask":"Flask","pandas":"pandas","ollama":"Ollama","openai":"OpenAI SDK","rich":"Rich","pytest":"pytest","psutil":"psutil","yaml":"PyYAML","pydantic":"Pydantic","sentence_transformers":"Sentence Transformers","pyttsx3":"pyttsx3","speech_recognition":"SpeechRecognition","torch":"PyTorch","requests":"Requests","dotenv":"python-dotenv","matplotlib":"Matplotlib","next":"Next.js","react":"React","tailwindcss":"Tailwind CSS","playwright":"Playwright","three":"Three.js","eslint":"ESLint","framer-motion":"Framer Motion","zod":"Zod","@supabase/supabase-js":"Supabase","@supabase/ssr":"Supabase","pyyaml":"PyYAML","sentence-transformers":"Sentence Transformers"}
+def scan(repo):
+    def log(*args):
+        return subprocess.check_output(["git","-C",str(repo),"log","--branches","--no-merges","--author=^BasKitana <","--author=^Bassam Kitana <",*args],encoding="utf8",errors="replace")
+    paths=set()
+    for record in log("--format=commit:%H","--numstat","--find-renames").splitlines():
+        if record.startswith("commit:"):
+            key=record[7:]
+            fresh=key not in seen
+            seen.add(key)
             continue
-        index = (datetime.fromisoformat(c["commit"]["committer"]["date"].replace("Z","+00:00")).date() - start).days
-        if 0 <= index < 28:
-            stats = api(path + "/commits/" + c["sha"])["stats"]
-            days[index].update(commits=1, added=stats["additions"], removed=stats["deletions"])
-            active[name] += 1
+        if not record or not fresh:
+            continue
+        added,_,path=record.split("\t",2)
+        path=re.sub(r"\{[^{}]* => ([^{}]*)\}",r"\1",path).split(" => ")[-1]
+        if not added.isdigit() or not int(added) or skip.search(path):
+            continue
+        if repo.stem=="SmartPaste-AI" and path in ("include/json.hpp","include/httplib.h"):
+            continue
+        file=Path(path)
+        lang=filenames.get(file.name) or extensions.get(file.suffix)
+        if lang:
+            languages[lang]+=int(added)
+        if lang or file.name.lower() in ("package.json","requirements.txt","requirements-dev.txt","pyproject.toml","cargo.toml"):
+            paths.add(path)
+    if not paths:
+        return
+    found=set()
+    manifest=False
+    for line in log("--format=","-U0","--no-color","--",*sorted(paths)).splitlines():
+        if line.startswith("+++ b/"):
+            manifest=Path(line[6:]).name.lower() in ("package.json","requirements.txt","requirements-dev.txt","pyproject.toml","cargo.toml")
+        if not line.startswith("+") or line.startswith("+++"):
+            continue
+        text=line[1:].strip()
+        match=re.match(r'(?:from|import)\s+([\w]+)|"([@\w./-]+)"\s*:\s*"[~^\d]|([\w.-]+)(?:[=<>~!]|$)', text)
+        if match and (match[1] or manifest):
+            pkg=next(x for x in match.groups() if x).lower()
+            if pkg in aliases:
+                found.add(aliases[pkg])
+            elif match[3] and re.fullmatch(r"[a-z0-9_.-]+",pkg):
+                found.add(pkg)
+            elif match[2] and not pkg.startswith("@types/") and pkg not in ("version","node","typescript") and re.fullmatch(r"[@a-z0-9./_-]+",pkg):
+                found.add(pkg)
+        for tool in re.findall(r"\b(?:wezterm|herdr|codex|claude|ollama|docker|cmake|msvc|ffmpeg|git)\b",text,re.I):
+            found.add({"wezterm":"WezTerm","msvc":"MSVC","ffmpeg":"FFmpeg","cmake":"CMake"}.get(tool.lower(),tool.capitalize()))
+    tools.update(sorted(found))
+
+with tempfile.TemporaryDirectory() as folder:
+    for repo in repositories(folder):
+        scan(repo)
+if not languages:
+    raise ValueError("No matching authored code")
+print(languages,tools)
 
 def save(name, content):
     Path(name).write_text(content, encoding="utf-8")
@@ -82,24 +124,53 @@ save("profile.svg",hero+'''</g><rect width="960" height="220" rx="22" fill="url(
 <text x="46" y="112" font-size="64" font-weight="700" letter-spacing="-3" fill="#f5f5f7">Bassam Kitana</text>
 <text x="50" y="154" font-size="24" fill="#7ce7b3" letter-spacing="-.5">AI Engineer</text></svg>''')
 
-total = sum(days, Counter())
-chart = canvas(238)
-for x,label,n,color in [(38,"Commits",total["commits"],"#fff"),(345,"Lines added",total["added"],"#73edac"),(650,"Lines removed",total["removed"],"#ff9b91")]:
-    chart += f'<text x="{x}" y="40" fill="#b7c4c6" font-size="19">{label}</text><text x="{x}" y="86" fill="{color}" font-weight="600" font-size="39" letter-spacing="-1">{n:,}</text>'
-peak = max(1,max(d["commits"] for d in days))
-for i,d in enumerate(days):
-    h = 4 + 74*d["commits"]/peak
-    chart += f'<rect x="{38+i*32}" y="{187-h}" width="21" height="{h}" rx="3" fill="{("#56dfa0" if d["commits"] else "#354043")}"/>'
-for i in (0,7,14,21,27):
-    chart += f'<text x="{38+i*32-(39 if i==27 else 0)}" y="218" font-size="16" fill="#b7c4c6">{start+timedelta(days=i):%b %d}</text>'
-save("activity.svg",chart+"</svg>")
-bar = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="16" viewBox="0 0 960 16"><clipPath id="pill"><rect width="960" height="16" rx="8"/></clipPath><g clip-path="url(#pill)">'
-x = 0
-for (lang, count), color in zip(languages.most_common(5), ["#519bff","#52dca1","#ffd461","#ae92ff","#ff9084"]):
-    width = 960*count/sum(languages.values())
-    bar += f'<rect x="{x}" width="{width}" height="16" fill="{color}"/>'
-    x += width
-save("languages.svg",bar+f'<rect x="{x}" width="{960-x:.3f}" height="16" fill="#89929b"/></g></svg>')
+calendar = public(f"https://github.com/users/{owner}/contributions")
+cells = sorted((date.fromisoformat(d),int(level)) for d,level in re.findall(r'data-date="([0-9-]+)"[^>]*data-level="([0-4])"',calendar))
+if not 360 <= len(cells) <= 371 or (cells[-1][0]-cells[0][0]).days != len(cells)-1:
+    raise ValueError("Incomplete contribution calendar")
+origin = cells[0][0] - timedelta(days=(cells[0][0].weekday()+1)%7)
+colors = ["#ebedf0","#9be9a8","#40c463","#30a14e","#216e39"]
+grid = ['''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="182" viewBox="0 0 960 182">
+<style>
+text{font:14px -apple-system,Segoe UI,Arial,sans-serif;fill:#59636e}
+.zero{fill:#ebedf0}
+@media(prefers-color-scheme:dark){text{fill:#99a5b2}.zero{fill:#1c252f}}
+@keyframes add{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.day{animation:add .65s ease-out both}}
+</style>''']
+def square(x,y,level,attrs=""):
+    style = 'class="zero"' if not level else f'fill="{colors[level]}"'
+    grid.append(f'<rect x="{x}" y="{y}" width="14" height="14" rx="3" {style} {attrs}/>')
+for row,label in [(1,"Mon"),(3,"Wed"),(5,"Fri")]:
+    grid.append(f'<text x="0" y="{36+17*row}">{label}</text>')
+active_days = sum(bool(level) for _,level in cells)
+shown = 0
+for day,level in cells:
+    col,row = divmod((day-origin).days,7)
+    x,y=45+17*col,24+17*row
+    if day.day==1 and x<930:
+        grid.append(f'<text x="{x}" y="15">{day:%b}</text>')
+    square(x,y,0)
+    if level:
+        square(x,y,level,f'class="day" style="animation-delay:{shown*7/active_days:.3f}s"')
+        shown += 1
+for i in range(5):
+    square(825+17*i,158,i)
+grid.append('<text x="785" y="170">Less</text><text x="916" y="170">More</text></svg>')
+save("activity.svg","\n".join(grid))
+
+total=sum(languages.values())
+main=[(k,n) for k,n in languages.most_common() if n*5>=total]
+other=total-sum(n for _,n in main)
+bar=['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="12" viewBox="0 0 960 12"><clipPath id="pill"><rect width="960" height="12" rx="6"/></clipPath><g clip-path="url(#pill)">']
+x=0
+for lang,n in main+[("Other",other)]:
+    color=catalog.get(lang,{}).get("color") or "#89929b"
+    width=960*n/total
+    bar.append(f'<rect x="{x:.2f}" width="{width:.2f}" height="12" fill="{color}"/>')
+    x+=width
+save("languages.svg","".join(bar)+"</g></svg>")
+
 md = ["![Bassam Kitana · AI Engineer](profile.svg)", "", "I build developer tools, local AI applications, and hands-free interfaces.", "",
       "### Selected work", ""]
 for name,title,desc in [
@@ -107,16 +178,23 @@ for name,title,desc in [
     ("SmartPaste-AI","SmartPaste AI","Answer copied questions with a local model in the active Windows app."),
     ("ArcHand","ArcHand","Move, click, and scroll with hand gestures and a webcam.")]:
     md += [f"**[{title}]({base}/{name})** &nbsp; {desc}", ""]
-md += ["### Public activity · 28 days", "", f"![{total['commits']} commits, {total['added']} lines added, {total['removed']} removed](activity.svg)", "",
-       "<details><summary>Explore weekly totals and commit history</summary>", "", "| Week starting (UTC) | Commits | Lines added | Lines removed |","|---|---:|---:|---:|"]
-for i in (21,14,7,0):
-    w = sum(days[i:i+7],Counter())
-    md.append(f"| {start+timedelta(days=i)} | {w['commits']} | {w['added']:,} | {w['removed']:,} |")
-md += ["", " · ".join(f"[{name} ({n})]({base}/{name}/commits?author={owner}&since={start}&until={today})" for name,n in active.most_common()), "",
-       "Non-merge commits I authored on default branches of my public projects. Excludes forks, archived repositories and this profile.", "", "</details>", "",
-       "### Languages & tools", "", "![Language share by bytes of code](languages.svg)", "", " &nbsp; · &nbsp; ".join(f"**{lang}** {size/sum(languages.values()):.1%}" for lang,size in languages.most_common(5)), "",
-       " ".join(f"`{tool}`" for tool in sorted(tools)), "",
-       "### Milestones", "", f"[{len(repos)} public projects]({base}?tab=repositories&type=source) &nbsp; · &nbsp; {len(languages)} languages across projects &nbsp; · &nbsp; {sum(bool(d) for d in days)} active days in the last 28", ""]
+md += ["### Contributions", "", "![GitHub contribution calendar, from less to more](activity.svg)", "",
+       "### Languages", "", "![Share of lines added](languages.svg)", ""]
+if main:
+    md += [" &nbsp; · &nbsp; ".join(f"**{lang}** {n/total:.1%}" for lang,n in main), ""]
+md += [f"<details><summary>Other {other/total:.1%} · View all {len(languages)} languages</summary>", "",
+       "| Language | Lines added | Share |","|---|---:|---:|"]
+for lang,n in languages.most_common():
+    md.append(f"| {lang} | {n:,} | {n/total:.2%} |")
+md += ["",f"{total:,} lines added across public, non-fork repositories. Counts non-merge commits by Bassam Kitana or BasKitana across branches, including later edits and deletions. Known third-party and generated files are excluded.", "", "</details>","", "### Tools", ""]
+preferred="Codex|Claude|Git|Ollama|WezTerm|Herdr|OpenCV|MediaPipe|PyAutoGUI|NumPy|pandas|pytest|React|Next.js".split("|")
+ordered=sorted(tools,key=lambda t:(preferred.index(t) if t in preferred else len(preferred),-tools[t],t.lower()))
+def chips(items):
+    return " ".join(f"`{item}`" for item in items)
+md += [chips(ordered[:14]), ""]
+if len(ordered)>14:
+    md += [f"<details><summary>View {len(ordered)-14} more tools and libraries</summary>","",chips(ordered[14:]),"",
+           "Detected from imports, dependencies and tool references in public code history.", "", "</details>", ""]
 md += ['''---
 <h3 align="center">Get in touch</h3>
 <p align="center">

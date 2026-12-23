@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
+      - run: python3 -m pip install PyYAML==6.0.3
       - name: Refresh public metrics
         env:
           GH_TOKEN: ${{ github.token }}
