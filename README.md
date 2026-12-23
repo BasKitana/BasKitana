@@ -1,6 +1,6 @@
-![Bassam Kitana · AI Engineer](profile.svg)
+![Bassam Kitana · Applied AI Engineer](profile.svg?v=applied)
 
-I made Windows answer to me in one shortcut by wiring a local LLM into the clipboard and keyboard.
+I build desktop apps and developer tools that integrate language models and computer vision to make everyday tasks easier.
 
 ### Top Projects
 
@@ -16,9 +16,11 @@ I made Windows answer to me in one shortcut by wiring a local LLM into the clipb
 
 ### Languages
 
-![Python 65.2%, TypeScript 17.6%, JavaScript 6.4%, Other 10.7%](languages.svg)
+![Share of lines added](languages.svg?v=94f96fccced0)
 
-<details><summary>Other · View all languages</summary>
+🟢 **Python**&nbsp;65.2% &nbsp;&nbsp; 🔵 **TypeScript**&nbsp;17.6% &nbsp;&nbsp; 🟡 **JavaScript**&nbsp;6.4% &nbsp;&nbsp; ⚪ **Other**&nbsp;10.7%
+
+<details><summary>View all languages and line counts</summary>
 
 | Language | Lines added | Share |
 |---|---:|---:|

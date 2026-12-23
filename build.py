@@ -1,4 +1,5 @@
 from collections import Counter
+import hashlib
 from datetime import date, timedelta
 from html import escape
 from pathlib import Path
@@ -131,7 +132,7 @@ for x in range(10,960,17):
     hero += '</g>' + ''.join(f'<use href="#strip{x}" y="{dy}"/>' for dy in (-360,360,720)) + '</g></g>'
 save("profile.svg",hero+'''</g><rect width="960" height="220" rx="22" fill="url(#veil)"/>
 <text x="46" y="112" font-size="64" font-weight="700" letter-spacing="-3" fill="#f5f5f7">Bassam Kitana</text>
-<text x="50" y="154" font-size="24" fill="#7ce7b3" letter-spacing="-.5">AI Engineer</text></svg>''')
+<text x="50" y="154" font-size="24" fill="#7ce7b3" letter-spacing="-.5">Applied AI Engineer</text></svg>''')
 
 calendar = public(f"https://github.com/users/{owner}/contributions")
 cells = sorted((date.fromisoformat(d),int(level)) for d,level in re.findall(r'data-date="([0-9-]+)"[^>]*data-level="([0-4])"',calendar))
@@ -171,23 +172,23 @@ save("activity.svg","\n".join(grid))
 total=sum(languages.values())
 main=languages.most_common(3)
 other=total-sum(n for _,n in main)
-palette = ["#24bb82","#508cf7","#edb636","#9099aa"]
-bar = ["""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="74" viewBox="0 0 960 74">
-<style>text{font:600 21px -apple-system,Segoe UI,Arial,sans-serif;fill:#24292f} @media(prefers-color-scheme:dark){text{fill:#edf2f7}}</style>
-<clipPath id="pill"><rect width="960" height="14" rx="7"/></clipPath>"""]
+palette = ["#63bf53","#4194f5","#f4c443","#abb3bf"]
+bar=['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="14" viewBox="0 0 960 14"><clipPath id="pill"><rect width="960" height="14" rx="7"/></clipPath><g clip-path="url(#pill)">']
 x=0
+labels=[]
 for i,(lang,n) in enumerate(main+[("Other",other)]):
-    color=palette[3 if lang=="Other" else i]
+    rank=3 if lang=="Other" else i
     width=960*n/total
-    bar.append(f'<rect clip-path="url(#pill)" x="{x:.2f}" width="{width:.2f}" height="14" fill="{color}"/>')
-    label=escape(f"{lang}  {n/total:.1%}")
-    fit=' textLength="200" lengthAdjust="spacingAndGlyphs"' if len(label)>18 else ''
-    bar.append(f'<circle cx="{i*240+9}" cy="49" r="8" fill="{color}"/><text x="{i*240+27}" y="56"{fit}>{label}</text>')
+    bar.append(f'<rect x="{x:.2f}" width="{width:.2f}" height="14" fill="{palette[rank]}"/>')
     x+=width
-save("languages.svg","".join(bar)+"</svg>")
-legend=", ".join(f"{lang} {n/total:.1%}" for lang,n in main)
+    dot="🟢🔵🟡⚪"[rank]
+    labels.append(f"{dot} **{lang}**&nbsp;{n/total:.1%}")
+chart="".join(bar)+"</g></svg>"
+save("languages.svg",chart)
+version=hashlib.sha256(chart.encode()).hexdigest()[:12]
+legend=" &nbsp;&nbsp; ".join(labels)
 
-md = ["![Bassam Kitana · AI Engineer](profile.svg)", "", "I made Windows answer to me in one shortcut by wiring a local LLM into the clipboard and keyboard.", "",
+md = ["![Bassam Kitana · Applied AI Engineer](profile.svg?v=applied)", "", "I build desktop apps and developer tools that integrate language models and computer vision to make everyday tasks easier.", "",
       "### Top Projects", ""]
 for name,title,desc in [
     ("neptune-setup","Neptune","Command Codex, Claude, and your project shells from one split-pane terminal."),
@@ -195,8 +196,8 @@ for name,title,desc in [
     ("ArcHand","ArcHand","Turn your webcam into a mouse. Steer with your wrist, pinch to click, and hold to drag.")]:
     md += [f"**[{title}]({base}/{name})** &nbsp; {desc}", ""]
 md += ["### Contributions", "", "![GitHub contribution calendar, from less to more](activity.svg)", "",
-       "### Languages", "", f"![{legend}, Other {other/total:.1%}](languages.svg)", ""]
-md += [f"<details><summary>Other · View all languages</summary>", "",
+       "### Languages", "", f"![Share of lines added](languages.svg?v={version})", "", legend, ""]
+md += [f"<details><summary>View all languages and line counts</summary>", "",
        "| Language | Lines added | Share |","|---|---:|---:|"]
 for lang,n in languages.most_common():
     md.append(f"| {lang} | {n:,} | {n/total:.2%} |")
