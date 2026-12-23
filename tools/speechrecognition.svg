@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="102" viewBox="0 0 116 102">
+<style>text{font:500 13px -apple-system,Segoe UI,Arial,sans-serif;fill:#24292f;text-anchor:middle}@media(prefers-color-scheme:dark){text{fill:#e6edf3}}</style>
+<rect x="30" y="3" width="56" height="56" rx="14" fill="#fafbfc" stroke="#d9dfe6"/>
+<path transform="translate(40 13) scale(1.5)" fill="none" stroke="#2563b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4"/>
+<text x="58" y="78">Speech</text><text x="58" y="93">Recognition</text></svg>

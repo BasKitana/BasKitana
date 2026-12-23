@@ -188,10 +188,10 @@ save("languages.svg",chart)
 version=hashlib.sha256(chart.encode()).hexdigest()[:12]
 legend=" &nbsp;&nbsp; ".join(labels)
 
-md = ["![Bassam Kitana · Applied AI Engineer](profile.svg?v=applied)", "", "I build desktop apps and developer tools that integrate language models and computer vision to make everyday tasks easier.", "",
+md = ["![Bassam Kitana · Applied AI Engineer](profile.svg?v=applied)", "", "I build **AI agents** and integrate **language models and computer vision** into everyday software so people can automate repetitive work.", "",
       "### Top Projects", ""]
 for name,title,desc in [
-    ("neptune-setup","Neptune","Command Codex, Claude, and your project shells from one split-pane terminal."),
+    ("neptune-setup","Neptune","Command your AI agents and run project shells side by side in one terminal."),
     ("SmartPaste-AI","SmartPaste AI","Copy a question. Hit Ctrl+Shift+A. A local model types the answer right where you work."),
     ("ArcHand","ArcHand","Turn your webcam into a mouse. Steer with your wrist, pinch to click, and hold to drag.")]:
     md += [f"**[{title}]({base}/{name})** &nbsp; {desc}", ""]
@@ -204,11 +204,19 @@ for lang,n in languages.most_common():
 md += ["",f"{total:,} lines added across public, non-fork repositories. Counts non-merge commits by Bassam Kitana or BasKitana across branches, including later edits and deletions. Known third-party and generated files are excluded.", "", "</details>","", "### Tools", ""]
 preferred="Codex|Claude|Git|Ollama|WezTerm|Herdr|OpenCV|MediaPipe|PyAutoGUI|NumPy|pandas|pytest|React|Next.js".split("|")
 ordered=sorted(tools,key=lambda t:(preferred.index(t) if t in preferred else len(preferred),-tools[t],t.lower()))
-def chips(items):
-    return " ".join(f"`{item}`" for item in items)
-md += [chips(ordered[:14]), ""]
+def tiles(items):
+    icons=[]
+    for name in items:
+        slug=re.sub("[^a-z0-9]+","-",name.lower()).strip("-")
+        path=Path("tools") / (slug+".svg")
+        if path.exists():
+            icons.append(f'<img src="{path.as_posix()}" width="116" alt="{escape(name)}">')
+        else:
+            icons.append(f"<code>{escape(name)}</code>")
+    return '<p align="center">\n'+"\n".join(icons)+"\n</p>"
+md += [tiles(ordered[:14]), ""]
 if len(ordered)>14:
-    md += [f"<details><summary>View {len(ordered)-14} more tools and libraries</summary>","",chips(ordered[14:]),"",
+    md += [f"<details><summary>View {len(ordered)-14} more tools and libraries</summary>","",tiles(ordered[14:]),"",
            "Detected from imports, dependencies and tool references in public code history. Some tools leave no trace in Git.", "", "</details>", ""]
 md += ['''---
 <h3 align="center">Get in touch</h3>

@@ -1,10 +1,10 @@
 ![Bassam Kitana · Applied AI Engineer](profile.svg?v=applied)
 
-I build desktop apps and developer tools that integrate language models and computer vision to make everyday tasks easier.
+I build **AI agents** and integrate **language models and computer vision** into everyday software so people can automate repetitive work.
 
 ### Top Projects
 
-**[Neptune](https://github.com/BasKitana/neptune-setup)** &nbsp; Command Codex, Claude, and your project shells from one split-pane terminal.
+**[Neptune](https://github.com/BasKitana/neptune-setup)** &nbsp; Command your AI agents and run project shells side by side in one terminal.
 
 **[SmartPaste AI](https://github.com/BasKitana/SmartPaste-AI)** &nbsp; Copy a question. Hit Ctrl+Shift+A. A local model types the answer right where you work.
 
@@ -41,11 +41,69 @@ I build desktop apps and developer tools that integrate language models and comp
 
 ### Tools
 
-`Codex` `Claude` `Git` `Ollama` `WezTerm` `Herdr` `OpenCV` `MediaPipe` `PyAutoGUI` `NumPy` `pandas` `pytest` `React` `Next.js`
+<p align="center">
+<img src="tools/codex.svg" width="116" alt="Codex">
+<img src="tools/claude.svg" width="116" alt="Claude">
+<img src="tools/git.svg" width="116" alt="Git">
+<img src="tools/ollama.svg" width="116" alt="Ollama">
+<img src="tools/wezterm.svg" width="116" alt="WezTerm">
+<img src="tools/herdr.svg" width="116" alt="Herdr">
+<img src="tools/opencv.svg" width="116" alt="OpenCV">
+<img src="tools/mediapipe.svg" width="116" alt="MediaPipe">
+<img src="tools/pyautogui.svg" width="116" alt="PyAutoGUI">
+<img src="tools/numpy.svg" width="116" alt="NumPy">
+<img src="tools/pandas.svg" width="116" alt="pandas">
+<img src="tools/pytest.svg" width="116" alt="pytest">
+<img src="tools/react.svg" width="116" alt="React">
+<img src="tools/next-js.svg" width="116" alt="Next.js">
+</p>
 
 <details><summary>View 42 more tools and libraries</summary>
 
-`python-dotenv` `pywin32` `Rich` `send2trash` `SQLite` `unittest` `@googleapis/calendar` `@googleapis/sheets` `@tailwindcss/postcss` `@upstash/redis` `Anthropic SDK` `clsx` `Docker` `Edge TTS` `ESLint` `eslint-config-next` `Flask` `Framer Motion` `google-auth-library` `HTTPX` `luxon` `Matplotlib` `MSS` `nodemailer` `OpenAI SDK` `Pillow` `playsound` `Playwright` `psutil` `Pydantic` `pytest-mock` `PyYAML` `react-dom` `Requests` `Sentence Transformers` `SpeechRecognition` `stripe` `Tailwind CSS` `tailwind-merge` `Three.js` `Whisper` `Zod`
+<p align="center">
+<img src="tools/python-dotenv.svg" width="116" alt="python-dotenv">
+<img src="tools/pywin32.svg" width="116" alt="pywin32">
+<img src="tools/rich.svg" width="116" alt="Rich">
+<img src="tools/send2trash.svg" width="116" alt="send2trash">
+<img src="tools/sqlite.svg" width="116" alt="SQLite">
+<img src="tools/unittest.svg" width="116" alt="unittest">
+<img src="tools/googleapis-calendar.svg" width="116" alt="@googleapis/calendar">
+<img src="tools/googleapis-sheets.svg" width="116" alt="@googleapis/sheets">
+<img src="tools/tailwindcss-postcss.svg" width="116" alt="@tailwindcss/postcss">
+<img src="tools/upstash-redis.svg" width="116" alt="@upstash/redis">
+<img src="tools/anthropic-sdk.svg" width="116" alt="Anthropic SDK">
+<img src="tools/clsx.svg" width="116" alt="clsx">
+<img src="tools/docker.svg" width="116" alt="Docker">
+<img src="tools/edge-tts.svg" width="116" alt="Edge TTS">
+<img src="tools/eslint.svg" width="116" alt="ESLint">
+<img src="tools/eslint-config-next.svg" width="116" alt="eslint-config-next">
+<img src="tools/flask.svg" width="116" alt="Flask">
+<img src="tools/framer-motion.svg" width="116" alt="Framer Motion">
+<img src="tools/google-auth-library.svg" width="116" alt="google-auth-library">
+<img src="tools/httpx.svg" width="116" alt="HTTPX">
+<img src="tools/luxon.svg" width="116" alt="luxon">
+<img src="tools/matplotlib.svg" width="116" alt="Matplotlib">
+<img src="tools/mss.svg" width="116" alt="MSS">
+<img src="tools/nodemailer.svg" width="116" alt="nodemailer">
+<img src="tools/openai-sdk.svg" width="116" alt="OpenAI SDK">
+<img src="tools/pillow.svg" width="116" alt="Pillow">
+<img src="tools/playsound.svg" width="116" alt="playsound">
+<img src="tools/playwright.svg" width="116" alt="Playwright">
+<img src="tools/psutil.svg" width="116" alt="psutil">
+<img src="tools/pydantic.svg" width="116" alt="Pydantic">
+<img src="tools/pytest-mock.svg" width="116" alt="pytest-mock">
+<img src="tools/pyyaml.svg" width="116" alt="PyYAML">
+<img src="tools/react-dom.svg" width="116" alt="react-dom">
+<img src="tools/requests.svg" width="116" alt="Requests">
+<img src="tools/sentence-transformers.svg" width="116" alt="Sentence Transformers">
+<img src="tools/speechrecognition.svg" width="116" alt="SpeechRecognition">
+<img src="tools/stripe.svg" width="116" alt="stripe">
+<img src="tools/tailwind-css.svg" width="116" alt="Tailwind CSS">
+<img src="tools/tailwind-merge.svg" width="116" alt="tailwind-merge">
+<img src="tools/three-js.svg" width="116" alt="Three.js">
+<img src="tools/whisper.svg" width="116" alt="Whisper">
+<img src="tools/zod.svg" width="116" alt="Zod">
+</p>
 
 Detected from imports, dependencies and tool references in public code history. Some tools leave no trace in Git.
 

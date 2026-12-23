@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="102" viewBox="0 0 116 102">
+<style>text{font:500 13px -apple-system,Segoe UI,Arial,sans-serif;fill:#24292f;text-anchor:middle}@media(prefers-color-scheme:dark){text{fill:#e6edf3}}</style>
+<rect x="30" y="3" width="56" height="56" rx="14" fill="#fafbfc" stroke="#d9dfe6"/>
+<image x="39" y="12" width="38" height="38" href="data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxnPjxwYXRoIGZpbGw9IiNFQ0Q1M0YiIGQ9Ik0wIDBoMjAwdjIwMEgweiIvPjxwYXRoIGZpbGw9IiMwMDAiIGQ9Ik0zMSAxNjRoMTR2MTRIMzF6Ii8+PGcgZmlsbD0iIzAwMCIgZmlsbC1ydWxlPSJub256ZXJvIj48cGF0aCBkPSJNOTEuOTg2IDE3OC40MXYtNy43NUg2Ni4yODh2LTEyLjUyaDIzLjA5NHYtNy43NUg2Ni4yODh2LTEwLjE5OGgyNC44MnYtNy43ODJINTd2NDZ6TTEwOC41ODUgMTc4LjQxdi0yOS45OTdsMTguNTQ1IDI5Ljk5N2g5LjMxOXYtNDZoLTguNjN2MzAuNzJsLTE4LjgyNi0zMC43MmgtOS4wMzd2NDZ6TTE2Ny45MiAxNzguNDFsMTYuNDc0LTQ2aC05Ljg1MmwtMTEuMjY1IDM0LjA0NS0xMS42NDEtMzQuMDQ1aC0xMC4wNzNsMTYuNDQyIDQ2eiIvPjwvZz48L2c+PC9zdmc+Cg=="/>
+<text x="58" y="78">python-dotenv</text></svg>
