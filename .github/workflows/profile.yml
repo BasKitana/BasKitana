@@ -1,7 +1,7 @@
 name: Refresh public profile
 on:
   push:
-    paths: ['.github/workflows/profile.yml']
+    paths: ['.github/workflows/profile.yml', 'build.py']
   workflow_dispatch:
   schedule:
     - cron: '7,22,37,52 * * * *'
@@ -14,45 +14,16 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
-      - name: Build profile from public repositories
+      - name: Refresh public metrics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 build.py
+      - name: Save changed files
         run: |
-          python3 - <<'PY'
-          import json, pathlib, urllib.request, html
-          owner = 'BasKitana'
-          base = 'https://github.com/' + owner
-          projects = []
-          for page in range(1, 101):
-              url = f'https://api.github.com/users/{owner}/repos?type=owner&sort=created&direction=desc&per_page=100&page={page}'
-              with urllib.request.urlopen(url, timeout=20) as response:
-                  batch = json.load(response)
-              projects.extend(r for r in batch if not any(r[k] for k in ('private','fork','archived','disabled')) and r['name'].lower() != owner.lower())
-              if len(batch) < 100:
-                  break
-          if not projects:
-              raise RuntimeError('No public projects returned')
-          svg = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 248" width="960" height="248">
-          <rect width="960" height="248" rx="24" fill="#101114"/>
-          <g fill="none" stroke-width="1.6" transform="translate(782 124)">'''
-          for i in range(30):
-              svg += f'<ellipse rx="142" ry="47" transform="rotate({i*5-75})" stroke="rgb({40+i*6},{126+i*4},255)" opacity="{0.36+i*.019}"/>'
-          svg += '''</g><g font-family="-apple-system,Segoe UI,Arial,sans-serif">
-          <text x="54" y="90" font-size="18" letter-spacing="4" fill="#70b7ff" font-weight="600">AI ENGINEER</text>
-          <text x="50" y="163" fill="#f5f5f7" font-size="66" letter-spacing="-3" font-weight="700">Bassam Kitana</text></g></svg>'''
-          pathlib.Path('profile.svg').write_text(svg)
-          readme = ['![Bassam Kitana • AI Engineer](./profile.svg)', '',
-                    'I build tools that change how people use their computers, from running coding agents side by side in a terminal to moving a cursor with a hand gesture.', '',
-                    '### New public projects', '']
-          for r in projects[:3]:
-              name = r['name']
-              lang = html.escape(r['language'] or '')
-              readme.append(f'[{name}]({base}/{name})' + (f' &nbsp; · &nbsp; {lang}' if lang else '') + '  ')
-          readme += ['', f'[Explore all repositories →]({base}?tab=repositories&type=public&sort=updated)', '']
-          pathlib.Path('README.md').write_text('\n'.join(readme), encoding='utf-8')
-          PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md profile.svg
+          git add README.md profile.svg activity.svg languages.svg
           if ! git diff --cached --quiet; then
-            git commit -m 'Refresh public projects and profile artwork'
+            git commit -m 'Refresh public activity and languages'
             git push
           fi
