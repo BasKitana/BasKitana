@@ -1,14 +1,14 @@
 ![Bassam Kitana · AI Engineer](profile.svg)
 
-I build developer tools, local AI applications, and hands-free interfaces.
+I cut the path from a copied question to an AI answer down to one shortcut by wiring a local LLM directly into Windows.
 
-### Selected work
+### Top Projects
 
-**[Neptune](https://github.com/BasKitana/neptune-setup)** &nbsp; Run coding agents and shells side by side in one terminal.
+**[Neptune](https://github.com/BasKitana/neptune-setup)** &nbsp; Command Codex, Claude, and your project shells from one split-pane terminal.
 
-**[SmartPaste AI](https://github.com/BasKitana/SmartPaste-AI)** &nbsp; Answer copied questions with a local model in the active Windows app.
+**[SmartPaste AI](https://github.com/BasKitana/SmartPaste-AI)** &nbsp; Copy a question. Hit Ctrl+Shift+A. A local model types the answer right where you work.
 
-**[ArcHand](https://github.com/BasKitana/ArcHand)** &nbsp; Move, click, and scroll with hand gestures and a webcam.
+**[ArcHand](https://github.com/BasKitana/ArcHand)** &nbsp; Turn your webcam into a mouse. Steer with your wrist, pinch to click, and hold to drag.
 
 ### Contributions
 

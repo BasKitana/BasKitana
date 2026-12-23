@@ -187,12 +187,12 @@ for i,(lang,n) in enumerate(main+[("Other",other)]):
 save("languages.svg","".join(bar)+"</svg>")
 legend=", ".join(f"{lang} {n/total:.1%}" for lang,n in main)
 
-md = ["![Bassam Kitana · AI Engineer](profile.svg)", "", "I build developer tools, local AI applications, and hands-free interfaces.", "",
-      "### Selected work", ""]
+md = ["![Bassam Kitana · AI Engineer](profile.svg)", "", "I cut the path from a copied question to an AI answer down to one shortcut by wiring a local LLM directly into Windows.", "",
+      "### Top Projects", ""]
 for name,title,desc in [
-    ("neptune-setup","Neptune","Run coding agents and shells side by side in one terminal."),
-    ("SmartPaste-AI","SmartPaste AI","Answer copied questions with a local model in the active Windows app."),
-    ("ArcHand","ArcHand","Move, click, and scroll with hand gestures and a webcam.")]:
+    ("neptune-setup","Neptune","Command Codex, Claude, and your project shells from one split-pane terminal."),
+    ("SmartPaste-AI","SmartPaste AI","Copy a question. Hit Ctrl+Shift+A. A local model types the answer right where you work."),
+    ("ArcHand","ArcHand","Turn your webcam into a mouse. Steer with your wrist, pinch to click, and hold to drag.")]:
     md += [f"**[{title}]({base}/{name})** &nbsp; {desc}", ""]
 md += ["### Contributions", "", "![GitHub contribution calendar, from less to more](activity.svg)", "",
        "### Languages", "", f"![{legend}, Other {other/total:.1%}](languages.svg)", ""]
