@@ -209,10 +209,15 @@ def tiles(items):
     for name in items:
         slug=re.sub("[^a-z0-9]+","-",name.lower()).strip("-")
         path=Path("tools") / (slug+".svg")
-        if path.exists():
-            icons.append(f'<img src="{path.as_posix()}" width="116" alt="{escape(name)}">')
-        else:
-            icons.append(f"<code>{escape(name)}</code>")
+        if not path.exists():
+            label=escape(name)
+            fit=' textLength="108" lengthAdjust="spacingAndGlyphs"' if len(name)>14 else ""
+            save(path,f"""<svg xmlns="http://www.w3.org/2000/svg" width="116" height="102" viewBox="0 0 116 102">
+<style>text{{font:500 13px -apple-system,Segoe UI,Arial,sans-serif;fill:#24292f;text-anchor:middle}}@media(prefers-color-scheme:dark){{text{{fill:#e6edf3}}}}</style>
+<rect x="30" y="3" width="56" height="56" rx="14" fill="#fafbfc" stroke="#d9dfe6"/>
+<path d="M58 15l15 8v16l-15 8-15-8V23zM43 23l15 8 15-8M58 31v16M50 19l15 8" fill="none" stroke="#2563b6" stroke-width="2" stroke-linejoin="round"/>
+<text x="58" y="78"{fit}>{label}</text></svg>""")
+        icons.append(f'<img src="{path.as_posix()}" width="116" alt="{escape(name)}">')
     return '<p align="center">\n'+"\n".join(icons)+"\n</p>"
 md += [tiles(ordered[:14]), ""]
 if len(ordered)>14:
