@@ -117,4 +117,11 @@ md += ["", " · ".join(f"[{name} ({n})]({base}/{name}/commits?author={owner}&sin
        "### Languages & tools", "", "![Language share by bytes of code](languages.svg)", "", " &nbsp; · &nbsp; ".join(f"**{lang}** {size/sum(languages.values()):.1%}" for lang,size in languages.most_common(5)), "",
        " ".join(f"`{tool}`" for tool in sorted(tools)), "",
        "### Milestones", "", f"[{len(repos)} public projects]({base}?tab=repositories&type=source) &nbsp; · &nbsp; {len(languages)} languages across projects &nbsp; · &nbsp; {sum(bool(d) for d in days)} active days in the last 28", ""]
+md += ['''---
+<h3 align="center">Get in touch</h3>
+<p align="center">
+  <a href="https://www.linkedin.com/in/bassamkitana/"><img src="linkedin.svg" width="144" alt="LinkedIn · bassamkitana"></a>
+  <a href="mailto:bassamo2007@gmail.com"><img src="gmail.svg" width="144" alt="Gmail · bassamo2007"></a>
+</p>
+''']
 save("README.md","\n".join(md))

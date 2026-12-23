@@ -40,3 +40,10 @@ Non-merge commits I authored on default branches of my public projects. Excludes
 ### Milestones
 
 [10 public projects](https://github.com/BasKitana?tab=repositories&type=source) &nbsp; · &nbsp; 10 languages across projects &nbsp; · &nbsp; 4 active days in the last 28
+
+---
+<h3 align="center">Get in touch</h3>
+<p align="center">
+  <a href="https://www.linkedin.com/in/bassamkitana/"><img src="linkedin.svg" width="144" alt="LinkedIn · bassamkitana"></a>
+  <a href="mailto:bassamo2007@gmail.com"><img src="gmail.svg" width="144" alt="Gmail · bassamo2007"></a>
+</p>
