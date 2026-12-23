@@ -257,7 +257,7 @@ text{font:14px -apple-system,Segoe UI,Arial,sans-serif;fill:#59636e}
 <rect x="572" y="109" width="14" height="14" rx="3" class="zero" />
 <text x="572" y="15">Aug</text>
 <rect x="572" y="126" width="14" height="14" rx="3" class="zero" />
-<rect x="572" y="126" width="14" height="14" rx="3" fill="#40c463" class="day" style="animation-delay:2.489s"/>
+<rect x="572" y="126" width="14" height="14" rx="3" fill="#9be9a8" class="day" style="animation-delay:2.489s"/>
 <rect x="589" y="24" width="14" height="14" rx="3" class="zero" />
 <rect x="589" y="41" width="14" height="14" rx="3" class="zero" />
 <rect x="589" y="58" width="14" height="14" rx="3" class="zero" />
@@ -368,7 +368,7 @@ text{font:14px -apple-system,Segoe UI,Arial,sans-serif;fill:#59636e}
 <text x="810" y="15">Nov</text>
 <rect x="810" y="24" width="14" height="14" rx="3" class="zero" />
 <rect x="810" y="41" width="14" height="14" rx="3" class="zero" />
-<rect x="810" y="41" width="14" height="14" rx="3" fill="#40c463" class="day" style="animation-delay:4.822s"/>
+<rect x="810" y="41" width="14" height="14" rx="3" fill="#9be9a8" class="day" style="animation-delay:4.822s"/>
 <rect x="810" y="58" width="14" height="14" rx="3" class="zero" />
 <rect x="810" y="58" width="14" height="14" rx="3" fill="#9be9a8" class="day" style="animation-delay:4.978s"/>
 <rect x="810" y="75" width="14" height="14" rx="3" class="zero" />
