@@ -16,26 +16,24 @@ I build developer tools, local AI applications, and hands-free interfaces.
 
 ### Languages
 
-![Share of lines added](languages.svg)
+![Python 65.2%, TypeScript 17.6%, JavaScript 6.4%, Other 10.7%](languages.svg)
 
-**Python** 65.3%
-
-<details><summary>Other 34.7% · View all 10 languages</summary>
+<details><summary>Other · View all languages</summary>
 
 | Language | Lines added | Share |
 |---|---:|---:|
-| Python | 14,183 | 65.26% |
-| TypeScript | 3,835 | 17.65% |
+| Python | 14,183 | 65.25% |
+| TypeScript | 3,835 | 17.64% |
 | JavaScript | 1,394 | 6.41% |
 | CSS | 797 | 3.67% |
 | Lua | 439 | 2.02% |
 | PowerShell | 381 | 1.75% |
-| C++ | 338 | 1.56% |
-| Shell | 162 | 0.75% |
+| C++ | 338 | 1.55% |
+| Shell | 166 | 0.76% |
 | HTML | 131 | 0.60% |
 | Batchfile | 74 | 0.34% |
 
-21,734 lines added across public, non-fork repositories. Counts non-merge commits by Bassam Kitana or BasKitana across branches, including later edits and deletions. Known third-party and generated files are excluded.
+21,738 lines added across public, non-fork repositories. Counts non-merge commits by Bassam Kitana or BasKitana across branches, including later edits and deletions. Known third-party and generated files are excluded.
 
 </details>
 
@@ -43,11 +41,11 @@ I build developer tools, local AI applications, and hands-free interfaces.
 
 `Codex` `Claude` `Git` `Ollama` `WezTerm` `Herdr` `OpenCV` `MediaPipe` `PyAutoGUI` `NumPy` `pandas` `pytest` `React` `Next.js`
 
-<details><summary>View 33 more tools and libraries</summary>
+<details><summary>View 42 more tools and libraries</summary>
 
-`python-dotenv` `Rich` `send2trash` `@googleapis/calendar` `@googleapis/sheets` `@tailwindcss/postcss` `@upstash/redis` `clsx` `Docker` `ESLint` `eslint-config-next` `Flask` `Framer Motion` `google-auth-library` `luxon` `Matplotlib` `nodemailer` `OpenAI SDK` `Playwright` `psutil` `Pydantic` `pytest-mock` `pywin32` `PyYAML` `react-dom` `Requests` `Sentence Transformers` `SpeechRecognition` `stripe` `Tailwind CSS` `tailwind-merge` `Three.js` `Zod`
+`python-dotenv` `pywin32` `Rich` `send2trash` `SQLite` `unittest` `@googleapis/calendar` `@googleapis/sheets` `@tailwindcss/postcss` `@upstash/redis` `Anthropic SDK` `clsx` `Docker` `Edge TTS` `ESLint` `eslint-config-next` `Flask` `Framer Motion` `google-auth-library` `HTTPX` `luxon` `Matplotlib` `MSS` `nodemailer` `OpenAI SDK` `Pillow` `playsound` `Playwright` `psutil` `Pydantic` `pytest-mock` `PyYAML` `react-dom` `Requests` `Sentence Transformers` `SpeechRecognition` `stripe` `Tailwind CSS` `tailwind-merge` `Three.js` `Whisper` `Zod`
 
-Detected from imports, dependencies and tool references in public code history.
+Detected from imports, dependencies and tool references in public code history. Some tools leave no trace in Git.
 
 </details>
 

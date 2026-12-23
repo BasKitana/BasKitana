@@ -34,8 +34,11 @@ def repositories(folder):
 catalog = yaml.safe_load(public("https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml"))
 extensions = {}
 filenames = {}
+interpreters = {}
 for name, meta in catalog.items():
     if meta["type"] in ("programming","markup"):
+        for interpreter in meta.get("interpreters", []):
+            interpreters.setdefault(interpreter, name)
         for ext in meta.get("extensions", []):
             extensions.setdefault(ext, name)
         for filename in meta.get("filenames", []):
@@ -46,6 +49,7 @@ languages = Counter()
 tools = Counter()
 seen = set()
 aliases = {"cv2":"OpenCV","mediapipe":"MediaPipe","pyautogui":"PyAutoGUI","numpy":"NumPy","flask":"Flask","pandas":"pandas","ollama":"Ollama","openai":"OpenAI SDK","rich":"Rich","pytest":"pytest","psutil":"psutil","yaml":"PyYAML","pydantic":"Pydantic","sentence_transformers":"Sentence Transformers","pyttsx3":"pyttsx3","speech_recognition":"SpeechRecognition","torch":"PyTorch","requests":"Requests","dotenv":"python-dotenv","matplotlib":"Matplotlib","next":"Next.js","react":"React","tailwindcss":"Tailwind CSS","playwright":"Playwright","three":"Three.js","eslint":"ESLint","framer-motion":"Framer Motion","zod":"Zod","@supabase/supabase-js":"Supabase","@supabase/ssr":"Supabase","pyyaml":"PyYAML","sentence-transformers":"Sentence Transformers"}
+aliases.update({"anthropic":"Anthropic SDK","edge_tts":"Edge TTS","httpx":"HTTPX","mss":"MSS","pil":"Pillow","playsound":"playsound","whisper":"Whisper","sqlite3":"SQLite","win32com":"pywin32","win32serviceutil":"pywin32","pywintypes":"pywin32","unittest":"unittest","send2trash":"send2trash"})
 def scan(repo):
     def log(*args):
         return subprocess.check_output(["git","-C",str(repo),"log","--branches","--no-merges","--author=^BasKitana <","--author=^Bassam Kitana <",*args],encoding="utf8",errors="replace")
@@ -66,6 +70,11 @@ def scan(repo):
             continue
         file=Path(path)
         lang=filenames.get(file.name) or extensions.get(file.suffix)
+        if not lang and not file.suffix:
+            blob = subprocess.run(["git","-C",str(repo),"cat-file","blob",f"{key}:{path}"],capture_output=True)
+            if blob.stdout.startswith(b"#!"):
+                command = blob.stdout.split(b"\n",1)[0][2:].decode(errors="replace").split()
+                lang = next((interpreters[Path(word).name] for word in command if Path(word).name in interpreters), None)
         if lang:
             languages[lang]+=int(added)
         if lang or file.name.lower() in ("package.json","requirements.txt","requirements-dev.txt","pyproject.toml","cargo.toml"):
@@ -160,16 +169,23 @@ grid.append('<text x="785" y="170">Less</text><text x="916" y="170">More</text><
 save("activity.svg","\n".join(grid))
 
 total=sum(languages.values())
-main=[(k,n) for k,n in languages.most_common() if n*5>=total]
+main=languages.most_common(3)
 other=total-sum(n for _,n in main)
-bar=['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="12" viewBox="0 0 960 12"><clipPath id="pill"><rect width="960" height="12" rx="6"/></clipPath><g clip-path="url(#pill)">']
+palette = ["#24bb82","#508cf7","#edb636","#9099aa"]
+bar = ["""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="74" viewBox="0 0 960 74">
+<style>text{font:600 21px -apple-system,Segoe UI,Arial,sans-serif;fill:#24292f} @media(prefers-color-scheme:dark){text{fill:#edf2f7}}</style>
+<clipPath id="pill"><rect width="960" height="14" rx="7"/></clipPath>"""]
 x=0
-for lang,n in main+[("Other",other)]:
-    color=catalog.get(lang,{}).get("color") or "#89929b"
+for i,(lang,n) in enumerate(main+[("Other",other)]):
+    color=palette[3 if lang=="Other" else i]
     width=960*n/total
-    bar.append(f'<rect x="{x:.2f}" width="{width:.2f}" height="12" fill="{color}"/>')
+    bar.append(f'<rect clip-path="url(#pill)" x="{x:.2f}" width="{width:.2f}" height="14" fill="{color}"/>')
+    label=escape(f"{lang}  {n/total:.1%}")
+    fit=' textLength="200" lengthAdjust="spacingAndGlyphs"' if len(label)>18 else ''
+    bar.append(f'<circle cx="{i*240+9}" cy="49" r="8" fill="{color}"/><text x="{i*240+27}" y="56"{fit}>{label}</text>')
     x+=width
-save("languages.svg","".join(bar)+"</g></svg>")
+save("languages.svg","".join(bar)+"</svg>")
+legend=", ".join(f"{lang} {n/total:.1%}" for lang,n in main)
 
 md = ["![Bassam Kitana · AI Engineer](profile.svg)", "", "I build developer tools, local AI applications, and hands-free interfaces.", "",
       "### Selected work", ""]
@@ -179,10 +195,8 @@ for name,title,desc in [
     ("ArcHand","ArcHand","Move, click, and scroll with hand gestures and a webcam.")]:
     md += [f"**[{title}]({base}/{name})** &nbsp; {desc}", ""]
 md += ["### Contributions", "", "![GitHub contribution calendar, from less to more](activity.svg)", "",
-       "### Languages", "", "![Share of lines added](languages.svg)", ""]
-if main:
-    md += [" &nbsp; · &nbsp; ".join(f"**{lang}** {n/total:.1%}" for lang,n in main), ""]
-md += [f"<details><summary>Other {other/total:.1%} · View all {len(languages)} languages</summary>", "",
+       "### Languages", "", f"![{legend}, Other {other/total:.1%}](languages.svg)", ""]
+md += [f"<details><summary>Other · View all languages</summary>", "",
        "| Language | Lines added | Share |","|---|---:|---:|"]
 for lang,n in languages.most_common():
     md.append(f"| {lang} | {n:,} | {n/total:.2%} |")
@@ -194,7 +208,7 @@ def chips(items):
 md += [chips(ordered[:14]), ""]
 if len(ordered)>14:
     md += [f"<details><summary>View {len(ordered)-14} more tools and libraries</summary>","",chips(ordered[14:]),"",
-           "Detected from imports, dependencies and tool references in public code history.", "", "</details>", ""]
+           "Detected from imports, dependencies and tool references in public code history. Some tools leave no trace in Git.", "", "</details>", ""]
 md += ['''---
 <h3 align="center">Get in touch</h3>
 <p align="center">
