@@ -187,7 +187,7 @@ for i,(lang,n) in enumerate(main+[("Other",other)]):
 save("languages.svg","".join(bar)+"</svg>")
 legend=", ".join(f"{lang} {n/total:.1%}" for lang,n in main)
 
-md = ["![Bassam Kitana · AI Engineer](profile.svg)", "", "I cut the path from a copied question to an AI answer down to one shortcut by wiring a local LLM directly into Windows.", "",
+md = ["![Bassam Kitana · AI Engineer](profile.svg)", "", "I made Windows answer to me in one shortcut by wiring a local LLM into the clipboard and keyboard.", "",
       "### Top Projects", ""]
 for name,title,desc in [
     ("neptune-setup","Neptune","Command Codex, Claude, and your project shells from one split-pane terminal."),

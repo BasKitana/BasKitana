@@ -1,6 +1,6 @@
 ![Bassam Kitana · AI Engineer](profile.svg)
 
-I cut the path from a copied question to an AI answer down to one shortcut by wiring a local LLM directly into Windows.
+I made Windows answer to me in one shortcut by wiring a local LLM into the clipboard and keyboard.
 
 ### Top Projects
 
