@@ -71,10 +71,14 @@
 <img src="tools/googleapis-sheets.svg" width="100" alt="@googleapis/sheets">
 <img src="tools/tailwindcss-postcss.svg" width="100" alt="@tailwindcss/postcss">
 <img src="tools/upstash-redis.svg" width="100" alt="@upstash/redis">
+<img src="tools/alignment.svg" width="100" alt="alignment">
+<img src="tools/artifact-tool.svg" width="100" alt="Artifact Tool">
 <img src="tools/beautifulsoup4.svg" width="100" alt="beautifulsoup4">
+<img src="tools/cisco-ai-skill-scanner.svg" width="100" alt="Cisco AI Skill Scanner">
 <img src="tools/clsx.svg" width="100" alt="clsx">
 <img src="tools/codex.svg" width="100" alt="Codex">
 <img src="tools/comtypes.svg" width="100" alt="comtypes">
+<img src="tools/dbi.svg" width="100" alt="DBI">
 <img src="tools/ddgs.svg" width="100" alt="ddgs">
 <img src="tools/docker.svg" width="100" alt="Docker">
 <img src="tools/eslint.svg" width="100" alt="ESLint">
@@ -82,49 +86,45 @@
 <img src="tools/ffmpeg.svg" width="100" alt="FFmpeg">
 <img src="tools/framer-motion.svg" width="100" alt="Framer Motion">
 <img src="tools/google-auth-library.svg" width="100" alt="google-auth-library">
+<img src="tools/hf-datasets.svg" width="100" alt="HF Datasets">
+<img src="tools/hugging-face-hub.svg" width="100" alt="Hugging Face Hub">
 <img src="tools/keyboard.svg" width="100" alt="keyboard">
 <img src="tools/luxon.svg" width="100" alt="luxon">
 <img src="tools/matplotlib.svg" width="100" alt="Matplotlib">
 <img src="tools/next-js.svg" width="100" alt="Next.js">
+<img src="tools/node-js.svg" width="100" alt="Node.js">
 <img src="tools/nodemailer.svg" width="100" alt="nodemailer">
 <img src="tools/pillow.svg" width="100" alt="Pillow">
 <img src="tools/pillow.svg" width="100" alt="pillow">
+<img src="tools/pyahocorasick.svg" width="100" alt="pyahocorasick">
+<img src="tools/pyarrow.svg" width="100" alt="PyArrow">
 <img src="tools/pycaw.svg" width="100" alt="pycaw">
 <img src="tools/pygame.svg" width="100" alt="pygame">
 <img src="tools/pytest-mock.svg" width="100" alt="pytest-mock">
 <img src="tools/python.svg" width="100" alt="Python">
+<img src="tools/python-docx.svg" width="100" alt="python-docx">
+<img src="tools/python-markdown.svg" width="100" alt="Python-Markdown">
 <img src="tools/pywin32.svg" width="100" alt="pywin32">
 <img src="tools/pyyaml.svg" width="100" alt="PyYAML">
+<img src="tools/quarto.svg" width="100" alt="Quarto">
+<img src="tools/rabbit-ng.svg" width="100" alt="RABBIT-ng">
+<img src="tools/randomforest.svg" width="100" alt="randomForest">
 <img src="tools/react.svg" width="100" alt="React">
 <img src="tools/react-dom.svg" width="100" alt="react-dom">
 <img src="tools/requests.svg" width="100" alt="Requests">
+<img src="tools/rsqlite.svg" width="100" alt="RSQLite">
+<img src="tools/skillspector.svg" width="100" alt="SkillSpector">
+<img src="tools/skimr.svg" width="100" alt="skimr">
 <img src="tools/speechrecognition.svg" width="100" alt="SpeechRecognition">
 <img src="tools/speechrecognition.svg" width="100" alt="speechrecognition">
 <img src="tools/stripe.svg" width="100" alt="stripe">
 <img src="tools/tailwind-css.svg" width="100" alt="Tailwind CSS">
 <img src="tools/tailwind-merge.svg" width="100" alt="tailwind-merge">
 <img src="tools/three-js.svg" width="100" alt="Three.js">
-<img src="tools/wezterm.svg" width="100" alt="WezTerm">
-<img src="tools/zod.svg" width="100" alt="Zod">
-<img src="tools/alignment.svg" width="100" alt="alignment">
-<img src="tools/artifact-tool.svg" width="100" alt="Artifact Tool">
-<img src="tools/cisco-ai-skill-scanner.svg" width="100" alt="Cisco AI Skill Scanner">
-<img src="tools/dbi.svg" width="100" alt="DBI">
-<img src="tools/hf-datasets.svg" width="100" alt="HF Datasets">
-<img src="tools/hugging-face-hub.svg" width="100" alt="Hugging Face Hub">
-<img src="tools/node-js.svg" width="100" alt="Node.js">
-<img src="tools/pyahocorasick.svg" width="100" alt="pyahocorasick">
-<img src="tools/pyarrow.svg" width="100" alt="PyArrow">
-<img src="tools/python-docx.svg" width="100" alt="python-docx">
-<img src="tools/python-markdown.svg" width="100" alt="Python-Markdown">
-<img src="tools/quarto.svg" width="100" alt="Quarto">
-<img src="tools/rabbit-ng.svg" width="100" alt="RABBIT-ng">
-<img src="tools/randomforest.svg" width="100" alt="randomForest">
-<img src="tools/rsqlite.svg" width="100" alt="RSQLite">
-<img src="tools/skillspector.svg" width="100" alt="SkillSpector">
-<img src="tools/skimr.svg" width="100" alt="skimr">
 <img src="tools/tidyverse.svg" width="100" alt="tidyverse">
 <img src="tools/uv.svg" width="100" alt="uv">
+<img src="tools/wezterm.svg" width="100" alt="WezTerm">
+<img src="tools/zod.svg" width="100" alt="Zod">
 </p>
 
 Tools and libraries from my public code and research projects.
