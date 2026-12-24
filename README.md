@@ -10,7 +10,9 @@ I build **AI agents** and integrate **language models and computer vision** into
 
 **[ArcHand](https://github.com/BasKitana/ArcHand)** &nbsp; Turn your webcam into a mouse. Steer with your wrist, pinch to click, and hold to drag.
 
+### Contributions
 
+![GitHub contribution calendar, from less to more](activity.svg)
 
 ### Languages
 
@@ -61,11 +63,17 @@ I build **AI agents** and integrate **language models and computer vision** into
 <details><summary>View 41 more tools and libraries</summary>
 
 <p align="center">
+<img src="tools/claude.svg" width="100" alt="Claude">
+<img src="tools/python-dotenv.svg" width="100" alt="python-dotenv">
+<img src="tools/pyautogui.svg" width="100" alt="PyAutoGUI">
+<img src="tools/pywin32.svg" width="100" alt="pywin32">
+<img src="tools/rich.svg" width="100" alt="Rich">
+<img src="tools/send2trash.svg" width="100" alt="send2trash">
+<img src="tools/unittest.svg" width="100" alt="unittest">
 <img src="tools/googleapis-calendar.svg" width="100" alt="@googleapis/calendar">
 <img src="tools/googleapis-sheets.svg" width="100" alt="@googleapis/sheets">
 <img src="tools/tailwindcss-postcss.svg" width="100" alt="@tailwindcss/postcss">
 <img src="tools/upstash-redis.svg" width="100" alt="@upstash/redis">
-<img src="tools/claude.svg" width="100" alt="Claude">
 <img src="tools/clsx.svg" width="100" alt="clsx">
 <img src="tools/codex.svg" width="100" alt="Codex">
 <img src="tools/docker.svg" width="100" alt="Docker">
@@ -83,23 +91,17 @@ I build **AI agents** and integrate **language models and computer vision** into
 <img src="tools/pillow.svg" width="100" alt="Pillow">
 <img src="tools/playsound.svg" width="100" alt="playsound">
 <img src="tools/psutil.svg" width="100" alt="psutil">
-<img src="tools/pyautogui.svg" width="100" alt="PyAutoGUI">
 <img src="tools/pytest-mock.svg" width="100" alt="pytest-mock">
 <img src="tools/python.svg" width="100" alt="Python">
-<img src="tools/python-dotenv.svg" width="100" alt="python-dotenv">
-<img src="tools/pywin32.svg" width="100" alt="pywin32">
 <img src="tools/pyyaml.svg" width="100" alt="PyYAML">
 <img src="tools/react.svg" width="100" alt="React">
 <img src="tools/react-dom.svg" width="100" alt="react-dom">
 <img src="tools/requests.svg" width="100" alt="Requests">
-<img src="tools/rich.svg" width="100" alt="Rich">
-<img src="tools/send2trash.svg" width="100" alt="send2trash">
 <img src="tools/speechrecognition.svg" width="100" alt="SpeechRecognition">
 <img src="tools/stripe.svg" width="100" alt="stripe">
 <img src="tools/tailwind-css.svg" width="100" alt="Tailwind CSS">
 <img src="tools/tailwind-merge.svg" width="100" alt="tailwind-merge">
 <img src="tools/three-js.svg" width="100" alt="Three.js">
-<img src="tools/unittest.svg" width="100" alt="unittest">
 <img src="tools/wezterm.svg" width="100" alt="WezTerm">
 <img src="tools/zod.svg" width="100" alt="Zod">
 </p>
