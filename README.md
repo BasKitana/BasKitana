@@ -1,6 +1,6 @@
 ![Bassam Kitana · Applied AI Engineer](profile.svg?v=applied)
 
-I build **AI agents** and integrate **language models and computer vision** into everyday software so people can automate repetitive work.
+I integrate **AI agents** into everyday software.
 
 ### Top Projects
 
