@@ -10,29 +10,29 @@
 
 ### Languages
 
-![Share of lines added](languages.svg?v=a6f80b803206)
+![Share of lines added](languages.svg?v=aab92f1796b7)
 
-🟢 **Python**&nbsp;69.9% &nbsp;&nbsp; 🔵 **TypeScript**&nbsp;14.0% &nbsp;&nbsp; 🟡 **JavaScript**&nbsp;5.1% &nbsp;&nbsp; ⚪ **Other**&nbsp;11.0%
+🟢 **Python**&nbsp;69.7% &nbsp;&nbsp; 🔵 **TypeScript**&nbsp;13.9% &nbsp;&nbsp; 🟡 **JavaScript**&nbsp;5.1% &nbsp;&nbsp; ⚪ **Other**&nbsp;11.3%
 
 <details><summary>View all languages and line counts</summary>
 
 | Language | Lines added | Share |
 |---|---:|---:|
-| Python | 19,182 | 69.92% |
-| TypeScript | 3,835 | 13.98% |
-| JavaScript | 1,395 | 5.08% |
-| CSS | 797 | 2.91% |
+| Python | 19,182 | 69.72% |
+| TypeScript | 3,835 | 13.94% |
+| JavaScript | 1,395 | 5.07% |
+| CSS | 797 | 2.90% |
 | PowerShell | 511 | 1.86% |
 | Lua | 439 | 1.60% |
 | C++ | 338 | 1.23% |
 | Shell | 294 | 1.07% |
+| HTML | 259 | 0.94% |
 | RenderScript | 251 | 0.91% |
-| HTML | 183 | 0.67% |
 | Batchfile | 122 | 0.44% |
 | Ruby | 50 | 0.18% |
 | VBScript | 38 | 0.14% |
 
-27,435 lines added across public, non-fork repositories. Counts non-merge commits by Bassam Kitana or BasKitana across branches, including later edits and deletions. Known third-party and generated files are excluded.
+27,511 lines added across public, non-fork repositories. Counts non-merge commits by Bassam Kitana or BasKitana across branches, including later edits and deletions. Known third-party and generated files are excluded.
 
 </details>
 
