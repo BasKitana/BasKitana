@@ -10,33 +10,31 @@
 
 ### Languages
 
-![Share of lines added](languages.svg?v=aab92f1796b7)
+<p align="center">
+<img src="tools/python.svg" width="100" alt="Python">
+<img src="languages/typescript.svg" width="100" alt="TypeScript">
+<img src="languages/javascript.svg" width="100" alt="JavaScript">
+<img src="languages/css.svg" width="100" alt="CSS">
+<img src="languages/powershell.svg" width="100" alt="PowerShell">
+<img src="languages/lua.svg" width="100" alt="Lua">
+<img src="languages/cpp.svg" width="100" alt="C++">
+<img src="languages/shell.svg" width="100" alt="Shell">
+</p>
 
-🟢 **Python**&nbsp;69.7% &nbsp;&nbsp; 🔵 **TypeScript**&nbsp;13.9% &nbsp;&nbsp; 🟡 **JavaScript**&nbsp;5.1% &nbsp;&nbsp; ⚪ **Other**&nbsp;11.3%
+<details><summary>View 5 more languages</summary>
 
-<details><summary>View all languages and line counts</summary>
-
-| Language | Lines added | Share |
-|---|---:|---:|
-| Python | 19,182 | 69.72% |
-| TypeScript | 3,835 | 13.94% |
-| JavaScript | 1,395 | 5.07% |
-| CSS | 797 | 2.90% |
-| PowerShell | 511 | 1.86% |
-| Lua | 439 | 1.60% |
-| C++ | 338 | 1.23% |
-| Shell | 294 | 1.07% |
-| HTML | 259 | 0.94% |
-| RenderScript | 251 | 0.91% |
-| Batchfile | 122 | 0.44% |
-| Ruby | 50 | 0.18% |
-| VBScript | 38 | 0.14% |
-
-27,511 lines added across public, non-fork repositories. Counts non-merge commits by Bassam Kitana or BasKitana across branches, including later edits and deletions. Known third-party and generated files are excluded.
+<p align="center">
+<img src="languages/html.svg" width="100" alt="HTML">
+<img src="languages/renderscript.svg" width="100" alt="RenderScript">
+<img src="languages/batchfile.svg" width="100" alt="Batchfile">
+<img src="languages/ruby.svg" width="100" alt="Ruby">
+<img src="languages/vbscript.svg" width="100" alt="VBScript">
+</p>
 
 </details>
 
 ### Tools
+
 
 <p align="center">
 <img src="tools/openai-sdk.svg" width="100" alt="OpenAI SDK">

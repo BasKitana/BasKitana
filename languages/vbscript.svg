@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="102" viewBox="0 0 116 102">
+<style>text{font:500 13px -apple-system,Segoe UI,Arial,sans-serif;fill:#24292f;text-anchor:middle}@media(prefers-color-scheme:dark){text{fill:#e6edf3}}</style>
+<rect x="30" y="3" width="56" height="56" rx="14" fill="#fafbfc" stroke="#d9dfe6"/>
+<rect x="39" y="14" width="38" height="34" rx="5" fill="#60449b"/><path stroke="white" d="M39 21h38"/><text x="58" y="40" style="fill:white;font:bold 13px monospace">VB</text>
+<text x="58" y="78">VBScript</text></svg>

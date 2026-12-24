@@ -1,5 +1,4 @@
 from collections import Counter
-import hashlib
 from datetime import date, timedelta
 from html import escape
 from pathlib import Path
@@ -169,25 +168,6 @@ for i in range(5):
 grid.append('<text x="785" y="170">Less</text><text x="916" y="170">More</text></svg>')
 save("activity.svg","\n".join(grid))
 
-total=sum(languages.values())
-main=languages.most_common(3)
-other=total-sum(n for _,n in main)
-palette = ["#63bf53","#4194f5","#f4c443","#abb3bf"]
-bar=['<svg xmlns="http://www.w3.org/2000/svg" width="960" height="14" viewBox="0 0 960 14"><clipPath id="pill"><rect width="960" height="14" rx="7"/></clipPath><g clip-path="url(#pill)">']
-x=0
-labels=[]
-for i,(lang,n) in enumerate(main+[("Other",other)]):
-    rank=3 if lang=="Other" else i
-    width=960*n/total
-    bar.append(f'<rect x="{x:.2f}" width="{width:.2f}" height="14" fill="{palette[rank]}"/>')
-    x+=width
-    dot="🟢🔵🟡⚪"[rank]
-    labels.append(f"{dot} **{lang}**&nbsp;{n/total:.1%}")
-chart="".join(bar)+"</g></svg>"
-save("languages.svg",chart)
-version=hashlib.sha256(chart.encode()).hexdigest()[:12]
-legend=" &nbsp;&nbsp; ".join(labels)
-
 md = ["![Bassam Kitana · Applied AI Engineer](profile.svg?v=applied)", "",
       "### Top Projects", ""]
 for name,title,desc in [
@@ -195,22 +175,18 @@ for name,title,desc in [
     ("SmartPaste-AI","SmartPaste AI","Copy a question. Hit Ctrl+Shift+A. A local model types the answer right where you work."),
     ("ArcHand","ArcHand","Turn your webcam into a mouse. Steer with your wrist, pinch to click, and hold to drag.")]:
     md += [f"**[{title}]({base}/{name})** &nbsp; {desc}", ""]
-md += ["### Languages", "", f"![Share of lines added](languages.svg?v={version})", "", legend, ""]
-md += [f"<details><summary>View all languages and line counts</summary>", "",
-       "| Language | Lines added | Share |","|---|---:|---:|"]
-for lang,n in languages.most_common():
-    md.append(f"| {lang} | {n:,} | {n/total:.2%} |")
-md += ["",f"{total:,} lines added across public, non-fork repositories. Counts non-merge commits by Bassam Kitana or BasKitana across branches, including later edits and deletions. Known third-party and generated files are excluded.", "", "</details>","", "### Tools", ""]
 if "Python" in languages:
     tools["Python"] = 1
 preferred="OpenAI SDK|Anthropic SDK|Ollama|Sentence Transformers|Whisper|OpenCV|MediaPipe|NumPy|pandas|Pydantic|Flask|SQLite|HTTPX|pytest|Playwright|Git".split("|")
 limit = len(preferred)
 ordered=sorted((t for t in tools if t.casefold() != "herdr"),key=lambda t:(preferred.index(t) if t in preferred else len(preferred),-tools[t],t.lower()))
-def tiles(items):
+def tiles(items, folder="tools"):
     icons=[]
     for name in items:
         slug=re.sub("[^a-z0-9]+","-",name.lower()).strip("-")
-        path=Path("tools") / (slug+".svg")
+        if folder == "languages" and name == "C++":
+            slug = "cpp"
+        path = Path("tools" if name == "Python" else folder) / (slug+".svg")
         if not path.exists():
             label=escape(name)
             fit=' textLength="108" lengthAdjust="spacingAndGlyphs"' if len(name)>14 else ""
@@ -221,6 +197,15 @@ def tiles(items):
 <text x="58" y="78"{fit}>{label}</text></svg>""")
         icons.append(f'<img src="{path.as_posix()}" width="100" alt="{escape(name)}">')
     return '<p align="center">\n'+"\n".join(icons)+"\n</p>"
+language_names = [name for name, _ in languages.most_common()]
+visible = 8
+md += ["### Languages", "", tiles(language_names[:visible], "languages"), ""]
+if len(language_names) > visible:
+    more = language_names[visible:]
+    label = "language" if len(more) == 1 else "languages"
+    md += [f"<details><summary>View {len(more)} more {label}</summary>", "",
+           tiles(more, "languages"), "", "</details>", ""]
+md += ["### Tools", ""]
 md += [tiles(ordered[:limit]), ""]
 if len(ordered)>limit:
     md += [f"<details><summary>View {len(ordered)-limit} more tools and libraries</summary>","",tiles(ordered[limit:]),"",
