@@ -12,22 +12,25 @@
 
 <p align="center">
 <img src="tools/python.svg" width="100" alt="Python">
+<img src="languages/sql.svg" width="100" alt="SQL">
 <img src="languages/typescript.svg" width="100" alt="TypeScript">
 <img src="languages/javascript.svg" width="100" alt="JavaScript">
+<img src="languages/r.svg" width="100" alt="R">
 <img src="languages/cpp.svg" width="100" alt="C++">
 <img src="languages/html.svg" width="100" alt="HTML">
 <img src="languages/css.svg" width="100" alt="CSS">
-<img src="languages/ruby.svg" width="100" alt="Ruby">
 </p>
 
-<details><summary>View 5 more languages</summary>
+<details><summary>View 7 more languages</summary>
 
 <p align="center">
+<img src="languages/ruby.svg" width="100" alt="Ruby">
 <img src="languages/lua.svg" width="100" alt="Lua">
 <img src="languages/shell.svg" width="100" alt="Shell">
 <img src="languages/renderscript.svg" width="100" alt="RenderScript">
 <img src="languages/batchfile.svg" width="100" alt="Batchfile">
 <img src="languages/vbscript.svg" width="100" alt="VBScript">
+<img src="languages/latex.svg" width="100" alt="LaTeX">
 </p>
 
 </details>

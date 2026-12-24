@@ -197,9 +197,11 @@ def tiles(items, folder="tools"):
 <text x="58" y="78"{fit}>{label}</text></svg>""")
         icons.append(f'<img src="{path.as_posix()}" width="100" alt="{escape(name)}">')
     return '<p align="center">\n'+"\n".join(icons)+"\n</p>"
-priority = ["Python", "TypeScript", "JavaScript", "C++", "HTML", "CSS", "Ruby",
-            "SQL", "Java", "C#", "Go", "Rust", "C", "Kotlin", "Swift", "PHP"]
-featured = [name for name in priority if name in languages][:7]
+# Include research languages that public repository scans can miss.
+languages.update(["R", "SQL", "LaTeX"])
+priority = ["Python", "SQL", "TypeScript", "JavaScript", "R", "C++", "HTML", "CSS",
+            "Ruby", "Java", "C#", "Go", "Rust", "C", "Kotlin", "Swift", "PHP"]
+featured = [name for name in priority if name in languages][:8]
 more = [name for name, _ in languages.most_common()
         if name != "PowerShell" and name not in featured]
 md += ["### Languages", "", tiles(featured, "languages"), ""]
