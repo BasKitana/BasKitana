@@ -204,7 +204,7 @@ for lang,n in languages.most_common():
 md += ["",f"{total:,} lines added across public, non-fork repositories. Counts non-merge commits by Bassam Kitana or BasKitana across branches, including later edits and deletions. Known third-party and generated files are excluded.", "", "</details>","", "### Tools", ""]
 if "Python" in languages:
     tools["Python"] = 1
-preferred="Python|OpenAI SDK|Anthropic SDK|Ollama|Sentence Transformers|Whisper|OpenCV|MediaPipe|NumPy|pandas|Pydantic|Flask|SQLite|HTTPX|pytest|Git".split("|")
+preferred="OpenAI SDK|Anthropic SDK|Ollama|Sentence Transformers|Whisper|OpenCV|MediaPipe|NumPy|pandas|Pydantic|Flask|SQLite|HTTPX|pytest|Playwright|Git".split("|")
 limit = len(preferred)
 ordered=sorted(tools,key=lambda t:(preferred.index(t) if t in preferred else len(preferred),-tools[t],t.lower()))
 def tiles(items):
