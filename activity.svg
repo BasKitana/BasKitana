@@ -435,7 +435,7 @@ text{font:14px -apple-system,Segoe UI,Arial,sans-serif;fill:#59636e}
 <rect x="929" y="75" width="14" height="14" rx="3" class="zero" />
 <rect x="929" y="75" width="14" height="14" rx="3" fill="#216e39" class="day" style="animation-delay:6.696s"/>
 <rect x="929" y="92" width="14" height="14" rx="3" class="zero" />
-<rect x="929" y="92" width="14" height="14" rx="3" fill="#9be9a8" class="day" style="animation-delay:6.848s"/>
+<rect x="929" y="92" width="14" height="14" rx="3" fill="#40c463" class="day" style="animation-delay:6.848s"/>
 <rect x="825" y="158" width="14" height="14" rx="3" class="zero" />
 <rect x="842" y="158" width="14" height="14" rx="3" fill="#9be9a8" />
 <rect x="859" y="158" width="14" height="14" rx="3" fill="#40c463" />
