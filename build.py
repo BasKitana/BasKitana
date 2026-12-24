@@ -185,8 +185,13 @@ research_tools = (
 ).split("|")
 for name in research_tools:
     tools.setdefault(name, 1)
-preferred="OpenAI SDK|Anthropic SDK|Ollama|Sentence Transformers|Whisper|OpenCV|MediaPipe|NumPy|pandas|scikit-learn|DuckDB|Pydantic|Flask|SQLite|HTTPX|pytest|Playwright|Git".split("|")
-limit = 16
+preferred = [
+    "OpenAI SDK", "Anthropic SDK", "Hugging Face Hub", "Sentence Transformers",
+    "scikit-learn", "OpenCV", "NumPy", "pandas",
+    "Docker", "Git", "pytest", "Flask",
+    "Pydantic", "Node.js", "React", "Next.js",
+]
+limit = sum(name in tools for name in preferred)
 ordered=sorted((t for t in tools if t.casefold() != "herdr"),key=lambda t:(preferred.index(t) if t in preferred else len(preferred),-tools[t],t.lower()))
 def tiles(items, folder="tools"):
     icons=[]

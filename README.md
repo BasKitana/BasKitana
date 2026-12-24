@@ -40,26 +40,31 @@
 <p align="center">
 <img src="tools/openai-sdk.svg" width="100" alt="OpenAI SDK">
 <img src="tools/anthropic-sdk.svg" width="100" alt="Anthropic SDK">
-<img src="tools/ollama.svg" width="100" alt="Ollama">
+<img src="tools/hugging-face-hub.svg" width="100" alt="Hugging Face Hub">
 <img src="tools/sentence-transformers.svg" width="100" alt="Sentence Transformers">
+<img src="tools/scikit-learn.svg" width="100" alt="scikit-learn">
 <img src="tools/opencv.svg" width="100" alt="OpenCV">
-<img src="tools/mediapipe.svg" width="100" alt="MediaPipe">
 <img src="tools/numpy.svg" width="100" alt="NumPy">
 <img src="tools/pandas.svg" width="100" alt="pandas">
-<img src="tools/scikit-learn.svg" width="100" alt="scikit-learn">
-<img src="tools/duckdb.svg" width="100" alt="DuckDB">
-<img src="tools/pydantic.svg" width="100" alt="Pydantic">
-<img src="tools/flask.svg" width="100" alt="Flask">
-<img src="tools/sqlite.svg" width="100" alt="SQLite">
-<img src="tools/httpx.svg" width="100" alt="HTTPX">
+<img src="tools/docker.svg" width="100" alt="Docker">
+<img src="tools/git.svg" width="100" alt="Git">
 <img src="tools/pytest.svg" width="100" alt="pytest">
-<img src="tools/playwright.svg" width="100" alt="Playwright">
+<img src="tools/flask.svg" width="100" alt="Flask">
+<img src="tools/pydantic.svg" width="100" alt="Pydantic">
+<img src="tools/node-js.svg" width="100" alt="Node.js">
+<img src="tools/react.svg" width="100" alt="React">
+<img src="tools/next-js.svg" width="100" alt="Next.js">
 </p>
 
 <details><summary>View 66 more tools and libraries</summary>
 
 <p align="center">
-<img src="tools/git.svg" width="100" alt="Git">
+<img src="tools/ollama.svg" width="100" alt="Ollama">
+<img src="tools/mediapipe.svg" width="100" alt="MediaPipe">
+<img src="tools/duckdb.svg" width="100" alt="DuckDB">
+<img src="tools/sqlite.svg" width="100" alt="SQLite">
+<img src="tools/httpx.svg" width="100" alt="HTTPX">
+<img src="tools/playwright.svg" width="100" alt="Playwright">
 <img src="tools/claude.svg" width="100" alt="Claude">
 <img src="tools/unittest.svg" width="100" alt="unittest">
 <img src="tools/psutil.svg" width="100" alt="psutil">
@@ -80,19 +85,15 @@
 <img src="tools/comtypes.svg" width="100" alt="comtypes">
 <img src="tools/dbi.svg" width="100" alt="DBI">
 <img src="tools/ddgs.svg" width="100" alt="ddgs">
-<img src="tools/docker.svg" width="100" alt="Docker">
 <img src="tools/eslint.svg" width="100" alt="ESLint">
 <img src="tools/eslint-config-next.svg" width="100" alt="eslint-config-next">
 <img src="tools/ffmpeg.svg" width="100" alt="FFmpeg">
 <img src="tools/framer-motion.svg" width="100" alt="Framer Motion">
 <img src="tools/google-auth-library.svg" width="100" alt="google-auth-library">
 <img src="tools/hf-datasets.svg" width="100" alt="HF Datasets">
-<img src="tools/hugging-face-hub.svg" width="100" alt="Hugging Face Hub">
 <img src="tools/keyboard.svg" width="100" alt="keyboard">
 <img src="tools/luxon.svg" width="100" alt="luxon">
 <img src="tools/matplotlib.svg" width="100" alt="Matplotlib">
-<img src="tools/next-js.svg" width="100" alt="Next.js">
-<img src="tools/node-js.svg" width="100" alt="Node.js">
 <img src="tools/nodemailer.svg" width="100" alt="nodemailer">
 <img src="tools/pillow.svg" width="100" alt="Pillow">
 <img src="tools/pillow.svg" width="100" alt="pillow">
@@ -109,7 +110,6 @@
 <img src="tools/quarto.svg" width="100" alt="Quarto">
 <img src="tools/rabbit-ng.svg" width="100" alt="RABBIT-ng">
 <img src="tools/randomforest.svg" width="100" alt="randomForest">
-<img src="tools/react.svg" width="100" alt="React">
 <img src="tools/react-dom.svg" width="100" alt="react-dom">
 <img src="tools/requests.svg" width="100" alt="Requests">
 <img src="tools/rsqlite.svg" width="100" alt="RSQLite">
