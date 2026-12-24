@@ -197,11 +197,13 @@ def tiles(items, folder="tools"):
 <text x="58" y="78"{fit}>{label}</text></svg>""")
         icons.append(f'<img src="{path.as_posix()}" width="100" alt="{escape(name)}">')
     return '<p align="center">\n'+"\n".join(icons)+"\n</p>"
-language_names = [name for name, _ in languages.most_common()]
-visible = 8
-md += ["### Languages", "", tiles(language_names[:visible], "languages"), ""]
-if len(language_names) > visible:
-    more = language_names[visible:]
+priority = ["Python", "TypeScript", "JavaScript", "C++", "HTML", "CSS", "Ruby",
+            "SQL", "Java", "C#", "Go", "Rust", "C", "Kotlin", "Swift", "PHP"]
+featured = [name for name in priority if name in languages][:7]
+more = [name for name, _ in languages.most_common()
+        if name != "PowerShell" and name not in featured]
+md += ["### Languages", "", tiles(featured, "languages"), ""]
+if more:
     label = "language" if len(more) == 1 else "languages"
     md += [f"<details><summary>View {len(more)} more {label}</summary>", "",
            tiles(more, "languages"), "", "</details>", ""]
