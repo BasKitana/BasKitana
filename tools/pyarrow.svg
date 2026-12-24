@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="102" viewBox="0 0 116 102">
+<style>text{font:500 13px -apple-system,Segoe UI,Arial,sans-serif;fill:#24292f;text-anchor:middle}@media(prefers-color-scheme:dark){text{fill:#e6edf3}}</style>
+<rect x="30" y="3" width="56" height="56" rx="14" fill="#fafbfc" stroke="#d9dfe6"/>
+<image x="39" y="12" width="38" height="38" href="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDg3NzY2IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QXBhY2hlIEFycm93PC90aXRsZT48cGF0aCBkPSJtMCAyIDEwIDEwTDAgMjJ2LTRsNi02LTYtNnptNyAwIDEwIDEwTDcgMjJ2LTRsNi02LTYtNnptNyAwIDEwIDEwLTEwIDEwdi00bDYtNi02LTZ6Ii8+PC9zdmc+"/>
+<text x="58" y="78">PyArrow</text></svg>

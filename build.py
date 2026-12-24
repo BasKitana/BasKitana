@@ -177,8 +177,16 @@ for name,title,desc in [
     md += [f"**[{title}]({base}/{name})** &nbsp; {desc}", ""]
 if "Python" in languages:
     tools["Python"] = 1
-preferred="OpenAI SDK|Anthropic SDK|Ollama|Sentence Transformers|Whisper|OpenCV|MediaPipe|NumPy|pandas|Pydantic|Flask|SQLite|HTTPX|pytest|Playwright|Git".split("|")
-limit = len(preferred)
+# Research tools used outside the public repositories scanned above.
+research_tools = (
+    "scikit-learn|DuckDB|PyArrow|Hugging Face Hub|HF Datasets|tidyverse|DBI|"
+    "RSQLite|skimr|randomForest|Quarto|uv|Node.js|python-docx|Python-Markdown|"
+    "pyahocorasick|alignment|RABBIT-ng|Cisco AI Skill Scanner|SkillSpector|Artifact Tool"
+).split("|")
+for name in research_tools:
+    tools.setdefault(name, 1)
+preferred="OpenAI SDK|Anthropic SDK|Ollama|Sentence Transformers|Whisper|OpenCV|MediaPipe|NumPy|pandas|scikit-learn|DuckDB|Pydantic|Flask|SQLite|HTTPX|pytest|Playwright|Git".split("|")
+limit = 16
 ordered=sorted((t for t in tools if t.casefold() != "herdr"),key=lambda t:(preferred.index(t) if t in preferred else len(preferred),-tools[t],t.lower()))
 def tiles(items, folder="tools"):
     icons=[]
@@ -213,7 +221,7 @@ md += ["### Tools", ""]
 md += [tiles(ordered[:limit]), ""]
 if len(ordered)>limit:
     md += [f"<details><summary>View {len(ordered)-limit} more tools and libraries</summary>","",tiles(ordered[limit:]),"",
-           "Detected from imports, dependencies and tool references in public code history. Some tools leave no trace in Git.", "", "</details>", ""]
+           "Tools and libraries from my public code and research projects.", "", "</details>", ""]
 md += ['''---
 <h3 align="center">Get in touch</h3>
 <p align="center">

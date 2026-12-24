@@ -46,19 +46,21 @@
 <img src="tools/mediapipe.svg" width="100" alt="MediaPipe">
 <img src="tools/numpy.svg" width="100" alt="NumPy">
 <img src="tools/pandas.svg" width="100" alt="pandas">
+<img src="tools/scikit-learn.svg" width="100" alt="scikit-learn">
+<img src="tools/duckdb.svg" width="100" alt="DuckDB">
 <img src="tools/pydantic.svg" width="100" alt="Pydantic">
 <img src="tools/flask.svg" width="100" alt="Flask">
 <img src="tools/sqlite.svg" width="100" alt="SQLite">
 <img src="tools/httpx.svg" width="100" alt="HTTPX">
 <img src="tools/pytest.svg" width="100" alt="pytest">
 <img src="tools/playwright.svg" width="100" alt="Playwright">
-<img src="tools/git.svg" width="100" alt="Git">
-<img src="tools/claude.svg" width="100" alt="Claude">
 </p>
 
-<details><summary>View 45 more tools and libraries</summary>
+<details><summary>View 66 more tools and libraries</summary>
 
 <p align="center">
+<img src="tools/git.svg" width="100" alt="Git">
+<img src="tools/claude.svg" width="100" alt="Claude">
 <img src="tools/unittest.svg" width="100" alt="unittest">
 <img src="tools/psutil.svg" width="100" alt="psutil">
 <img src="tools/pyautogui.svg" width="100" alt="PyAutoGUI">
@@ -104,9 +106,28 @@
 <img src="tools/three-js.svg" width="100" alt="Three.js">
 <img src="tools/wezterm.svg" width="100" alt="WezTerm">
 <img src="tools/zod.svg" width="100" alt="Zod">
+<img src="tools/alignment.svg" width="100" alt="alignment">
+<img src="tools/artifact-tool.svg" width="100" alt="Artifact Tool">
+<img src="tools/cisco-ai-skill-scanner.svg" width="100" alt="Cisco AI Skill Scanner">
+<img src="tools/dbi.svg" width="100" alt="DBI">
+<img src="tools/hf-datasets.svg" width="100" alt="HF Datasets">
+<img src="tools/hugging-face-hub.svg" width="100" alt="Hugging Face Hub">
+<img src="tools/node-js.svg" width="100" alt="Node.js">
+<img src="tools/pyahocorasick.svg" width="100" alt="pyahocorasick">
+<img src="tools/pyarrow.svg" width="100" alt="PyArrow">
+<img src="tools/python-docx.svg" width="100" alt="python-docx">
+<img src="tools/python-markdown.svg" width="100" alt="Python-Markdown">
+<img src="tools/quarto.svg" width="100" alt="Quarto">
+<img src="tools/rabbit-ng.svg" width="100" alt="RABBIT-ng">
+<img src="tools/randomforest.svg" width="100" alt="randomForest">
+<img src="tools/rsqlite.svg" width="100" alt="RSQLite">
+<img src="tools/skillspector.svg" width="100" alt="SkillSpector">
+<img src="tools/skimr.svg" width="100" alt="skimr">
+<img src="tools/tidyverse.svg" width="100" alt="tidyverse">
+<img src="tools/uv.svg" width="100" alt="uv">
 </p>
 
-Detected from imports, dependencies and tool references in public code history. Some tools leave no trace in Git.
+Tools and libraries from my public code and research projects.
 
 </details>
 
