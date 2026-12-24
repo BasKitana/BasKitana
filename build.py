@@ -202,7 +202,10 @@ md += [f"<details><summary>View all languages and line counts</summary>", "",
 for lang,n in languages.most_common():
     md.append(f"| {lang} | {n:,} | {n/total:.2%} |")
 md += ["",f"{total:,} lines added across public, non-fork repositories. Counts non-merge commits by Bassam Kitana or BasKitana across branches, including later edits and deletions. Known third-party and generated files are excluded.", "", "</details>","", "### Tools", ""]
-preferred="Codex|Claude|Git|Ollama|WezTerm|Herdr|OpenCV|MediaPipe|PyAutoGUI|NumPy|pandas|pytest|React|Next.js".split("|")
+if "Python" in languages:
+    tools["Python"] = 1
+preferred="Python|OpenAI SDK|Anthropic SDK|Ollama|Sentence Transformers|Whisper|OpenCV|MediaPipe|NumPy|pandas|Pydantic|Flask|SQLite|HTTPX|pytest|Git".split("|")
+limit = len(preferred)
 ordered=sorted(tools,key=lambda t:(preferred.index(t) if t in preferred else len(preferred),-tools[t],t.lower()))
 def tiles(items):
     icons=[]
@@ -217,11 +220,11 @@ def tiles(items):
 <rect x="30" y="3" width="56" height="56" rx="14" fill="#fafbfc" stroke="#d9dfe6"/>
 <path d="M58 15l15 8v16l-15 8-15-8V23zM43 23l15 8 15-8M58 31v16M50 19l15 8" fill="none" stroke="#2563b6" stroke-width="2" stroke-linejoin="round"/>
 <text x="58" y="78"{fit}>{label}</text></svg>""")
-        icons.append(f'<img src="{path.as_posix()}" width="116" alt="{escape(name)}">')
+        icons.append(f'<img src="{path.as_posix()}" width="100" alt="{escape(name)}">')
     return '<p align="center">\n'+"\n".join(icons)+"\n</p>"
-md += [tiles(ordered[:14]), ""]
-if len(ordered)>14:
-    md += [f"<details><summary>View {len(ordered)-14} more tools and libraries</summary>","",tiles(ordered[14:]),"",
+md += [tiles(ordered[:limit]), ""]
+if len(ordered)>limit:
+    md += [f"<details><summary>View {len(ordered)-limit} more tools and libraries</summary>","",tiles(ordered[limit:]),"",
            "Detected from imports, dependencies and tool references in public code history. Some tools leave no trace in Git.", "", "</details>", ""]
 md += ['''---
 <h3 align="center">Get in touch</h3>
