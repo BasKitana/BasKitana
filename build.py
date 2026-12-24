@@ -188,15 +188,14 @@ save("languages.svg",chart)
 version=hashlib.sha256(chart.encode()).hexdigest()[:12]
 legend=" &nbsp;&nbsp; ".join(labels)
 
-md = ["![Bassam Kitana · Applied AI Engineer](profile.svg?v=applied)", "", "I build **AI agents** and integrate **language models and computer vision** into everyday software so people can automate repetitive work.", "",
+md = ["![Bassam Kitana · Applied AI Engineer](profile.svg?v=applied)", "",
       "### Top Projects", ""]
 for name,title,desc in [
     ("neptune-setup","Neptune","Command your AI agents and run project shells side by side in one terminal."),
     ("SmartPaste-AI","SmartPaste AI","Copy a question. Hit Ctrl+Shift+A. A local model types the answer right where you work."),
     ("ArcHand","ArcHand","Turn your webcam into a mouse. Steer with your wrist, pinch to click, and hold to drag.")]:
     md += [f"**[{title}]({base}/{name})** &nbsp; {desc}", ""]
-md += ["### Contributions", "", "![GitHub contribution calendar, from less to more](activity.svg)", "",
-       "### Languages", "", f"![Share of lines added](languages.svg?v={version})", "", legend, ""]
+md += ["### Languages", "", f"![Share of lines added](languages.svg?v={version})", "", legend, ""]
 md += [f"<details><summary>View all languages and line counts</summary>", "",
        "| Language | Lines added | Share |","|---|---:|---:|"]
 for lang,n in languages.most_common():
