@@ -24,11 +24,11 @@
 <details><summary>View 7 more languages</summary>
 
 <p align="center">
-<img src="languages/ruby.svg" width="100" alt="Ruby">
 <img src="languages/lua.svg" width="100" alt="Lua">
 <img src="languages/shell.svg" width="100" alt="Shell">
 <img src="languages/renderscript.svg" width="100" alt="RenderScript">
 <img src="languages/batchfile.svg" width="100" alt="Batchfile">
+<img src="languages/ruby.svg" width="100" alt="Ruby">
 <img src="languages/vbscript.svg" width="100" alt="VBScript">
 <img src="languages/latex.svg" width="100" alt="LaTeX">
 </p>
