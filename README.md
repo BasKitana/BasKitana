@@ -8,9 +8,6 @@
 
 **[ArcHand](https://github.com/BasKitana/ArcHand)** &nbsp; Turn your webcam into a mouse. Steer with your wrist, pinch to click, and hold to drag.
 
-### Contributions
-
-![GitHub contribution calendar, from less to more](activity.svg)
 
 ### Languages
 
