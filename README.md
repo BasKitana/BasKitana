@@ -59,19 +59,15 @@
 <details><summary>View 66 more tools and libraries</summary>
 
 <p align="center">
-<img src="tools/ollama.svg" width="100" alt="Ollama">
-<img src="tools/mediapipe.svg" width="100" alt="MediaPipe">
-<img src="tools/duckdb.svg" width="100" alt="DuckDB">
-<img src="tools/sqlite.svg" width="100" alt="SQLite">
-<img src="tools/httpx.svg" width="100" alt="HTTPX">
-<img src="tools/playwright.svg" width="100" alt="Playwright">
 <img src="tools/claude.svg" width="100" alt="Claude">
+<img src="tools/ollama.svg" width="100" alt="Ollama">
 <img src="tools/unittest.svg" width="100" alt="unittest">
 <img src="tools/psutil.svg" width="100" alt="psutil">
 <img src="tools/pyautogui.svg" width="100" alt="PyAutoGUI">
 <img src="tools/python-dotenv.svg" width="100" alt="python-dotenv">
 <img src="tools/rich.svg" width="100" alt="Rich">
 <img src="tools/send2trash.svg" width="100" alt="send2trash">
+<img src="tools/sqlite.svg" width="100" alt="SQLite">
 <img src="tools/googleapis-calendar.svg" width="100" alt="@googleapis/calendar">
 <img src="tools/googleapis-sheets.svg" width="100" alt="@googleapis/sheets">
 <img src="tools/tailwindcss-postcss.svg" width="100" alt="@tailwindcss/postcss">
@@ -85,18 +81,22 @@
 <img src="tools/comtypes.svg" width="100" alt="comtypes">
 <img src="tools/dbi.svg" width="100" alt="DBI">
 <img src="tools/ddgs.svg" width="100" alt="ddgs">
+<img src="tools/duckdb.svg" width="100" alt="DuckDB">
 <img src="tools/eslint.svg" width="100" alt="ESLint">
 <img src="tools/eslint-config-next.svg" width="100" alt="eslint-config-next">
 <img src="tools/ffmpeg.svg" width="100" alt="FFmpeg">
 <img src="tools/framer-motion.svg" width="100" alt="Framer Motion">
 <img src="tools/google-auth-library.svg" width="100" alt="google-auth-library">
 <img src="tools/hf-datasets.svg" width="100" alt="HF Datasets">
+<img src="tools/httpx.svg" width="100" alt="HTTPX">
 <img src="tools/keyboard.svg" width="100" alt="keyboard">
 <img src="tools/luxon.svg" width="100" alt="luxon">
 <img src="tools/matplotlib.svg" width="100" alt="Matplotlib">
+<img src="tools/mediapipe.svg" width="100" alt="MediaPipe">
 <img src="tools/nodemailer.svg" width="100" alt="nodemailer">
 <img src="tools/pillow.svg" width="100" alt="Pillow">
 <img src="tools/pillow.svg" width="100" alt="pillow">
+<img src="tools/playwright.svg" width="100" alt="Playwright">
 <img src="tools/pyahocorasick.svg" width="100" alt="pyahocorasick">
 <img src="tools/pyarrow.svg" width="100" alt="PyArrow">
 <img src="tools/pycaw.svg" width="100" alt="pycaw">
