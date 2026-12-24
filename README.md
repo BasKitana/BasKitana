@@ -35,7 +35,6 @@
 
 ### Tools
 
-
 <p align="center">
 <img src="tools/openai-sdk.svg" width="100" alt="OpenAI SDK">
 <img src="tools/anthropic-sdk.svg" width="100" alt="Anthropic SDK">
