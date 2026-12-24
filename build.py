@@ -206,7 +206,7 @@ if "Python" in languages:
     tools["Python"] = 1
 preferred="OpenAI SDK|Anthropic SDK|Ollama|Sentence Transformers|Whisper|OpenCV|MediaPipe|NumPy|pandas|Pydantic|Flask|SQLite|HTTPX|pytest|Playwright|Git".split("|")
 limit = len(preferred)
-ordered=sorted(tools,key=lambda t:(preferred.index(t) if t in preferred else len(preferred),-tools[t],t.lower()))
+ordered=sorted((t for t in tools if t.casefold() != "herdr"),key=lambda t:(preferred.index(t) if t in preferred else len(preferred),-tools[t],t.lower()))
 def tiles(items):
     icons=[]
     for name in items:

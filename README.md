@@ -55,7 +55,7 @@
 <img src="tools/git.svg" width="100" alt="Git">
 </p>
 
-<details><summary>View 41 more tools and libraries</summary>
+<details><summary>View 40 more tools and libraries</summary>
 
 <p align="center">
 <img src="tools/claude.svg" width="100" alt="Claude">
@@ -77,7 +77,6 @@
 <img src="tools/eslint-config-next.svg" width="100" alt="eslint-config-next">
 <img src="tools/framer-motion.svg" width="100" alt="Framer Motion">
 <img src="tools/google-auth-library.svg" width="100" alt="google-auth-library">
-<img src="tools/herdr.svg" width="100" alt="Herdr">
 <img src="tools/luxon.svg" width="100" alt="luxon">
 <img src="tools/matplotlib.svg" width="100" alt="Matplotlib">
 <img src="tools/mss.svg" width="100" alt="MSS">
