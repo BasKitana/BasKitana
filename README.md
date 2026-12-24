@@ -1,7 +1,5 @@
 ![Bassam Kitana · Applied AI Engineer](profile.svg?v=applied)
 
-I integrate **AI agents** into everyday software.
-
 ### Top Projects
 
 **[Neptune](https://github.com/BasKitana/neptune-setup)** &nbsp; Command your AI agents and run project shells side by side in one terminal.
