@@ -173,7 +173,7 @@ md = ["![Bassam Kitana · Applied AI Engineer](profile.svg?v=applied)", "",
 for name,title,desc in [
     ("neptune-setup","Neptune","Command your AI agents and run project shells side by side in one terminal."),
     ("SmartPaste-AI","SmartPaste AI","Copy a question. Hit Ctrl+Shift+A. A local model types the answer right where you work."),
-    ("ArcHand","ArcHand","Turn your webcam into a mouse. Steer with your wrist, pinch to click, and hold to drag.")]:
+    ("jarvis","Jarvis","Use your voice to open apps, play music, and manage email on Windows.")]:
     md += [f"**[{title}]({base}/{name})** &nbsp; {desc}", ""]
 if "Python" in languages:
     tools["Python"] = 1
