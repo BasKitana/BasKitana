@@ -4,9 +4,9 @@
 
 **[Neptune](https://github.com/BasKitana/neptune-setup)** &nbsp; Command your AI agents and run project shells side by side in one terminal.
 
-**[SmartPaste AI](https://github.com/BasKitana/SmartPaste-AI)** &nbsp; Copy a question. Hit Ctrl+Shift+A. A local model types the answer right where you work.
+**[Jarvis](https://github.com/BasKitana/jarvis)** &nbsp; A Windows desktop AI assistant with a roadmap for fully local Arabic and English voice, screen understanding, app control, and personal memory.
 
-**[Jarvis](https://github.com/BasKitana/jarvis)** &nbsp; Use your voice to open apps, play music, and manage email on Windows.
+**[SmartPaste AI](https://github.com/BasKitana/SmartPaste-AI)** &nbsp; Copy a question. Hit Ctrl+Shift+A. A local model types the answer right where you work.
 
 ### Languages
 
