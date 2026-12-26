@@ -6,7 +6,7 @@
 
 **[SmartPaste AI](https://github.com/BasKitana/SmartPaste-AI)** &nbsp; Copy a question. Hit Ctrl+Shift+A. A local model types the answer right where you work.
 
-**[ArcHand](https://github.com/BasKitana/ArcHand)** &nbsp; Turn your webcam into a mouse. Steer with your wrist, pinch to click, and hold to drag.
+**[Jarvis](https://github.com/BasKitana/jarvis)** &nbsp; Use your voice to open apps, play music, and manage email on Windows.
 
 ### Languages
 
